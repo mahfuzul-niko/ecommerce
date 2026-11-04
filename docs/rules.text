@@ -6,11 +6,14 @@ Whenever you update this file, let me know or we can integrate them into the age
 ---
 
 ### General Preferences
-- 
+- **Starter Reference Project**: You are allowed to reference code from `c:/laragon/www/v-1-stater` during initial setup and development.
+- **Selective Usage**: When the user instructs to use code from `c:/laragon/www/v-1-stater`, only extract and use the specific part requested.
+- **Improvement on Integration**: Do not blindly copy-paste; review, modernize, and improve the reference code (e.g., PHP 8.3 features, modern Laravel conventions, strict types, cleaner architecture) when integrating it into this project.
 
 ### Code & Architecture Guidelines
 - 
 
 ### Workflow & Tooling Rules
 - 
+
 

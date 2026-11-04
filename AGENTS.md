@@ -147,3 +147,10 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Run `vendor/bin/pest` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
 
 </laravel-boost-guidelines>
+
+# Starter Reference & Integration Rules
+
+- **Reference Project Location**: You are allowed to inspect and reference code from `c:/laragon/www/v-1-stater` for initial setup, architecture, and feature reference.
+- **Selective Scope**: When requested to bring in functionality from `c:/laragon/www/v-1-stater`, only reference and port the specific part requested by the user.
+- **Refactor & Improve**: When porting reference code into this project, do not blindly copy-paste. Always modernize and improve the code to meet high standards (PHP 8.3 type declarations, modern Laravel 11/12/13 conventions, clean code, and security best practices).
+
