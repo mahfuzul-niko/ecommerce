@@ -11,7 +11,8 @@ Whenever you update this file, let me know or we can integrate them into the age
 - **Improvement on Integration**: Do not blindly copy-paste; review, modernize, and improve the reference code (e.g., PHP 8.3 features, modern Laravel conventions, strict types, cleaner architecture) when integrating it into this project.
 
 ### Code & Architecture Guidelines
-- 
+- **Backend Dashboard Theme Consistency**: Whenever creating, updating, or designing any backend/admin dashboard pages, layouts, tables, cards, forms, or components, always use the design language, layout structure, color schemes, and styling patterns from `docs/backendtheme/` (specifically `docs/backendtheme/index.html` and its assets). Maintain strict visual and structural consistency across the entire backend administration panel.
+
 
 ### Workflow & Tooling Rules
 - 

@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<!-- Mirrored from https://dreamscore.dreamstechnologies.com/tailwind/logistics-vehicle-details.html?id=RFR-4096 by HTTrack Website Copier/3.x [XR&CO], Tue, 03 Nov 2026 15:47:31 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+
+    <meta charset="utf-8">
+<title>Vehicle Details | Dreams Core - Tailwind Admin Template</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta content="Dreams Core is a modern, feature-rich Tailwind CSS admin dashboard template with a wide range of ready-to-use pages, components, and layouts for building web applications." name="description">
+<meta content="Dreams Technologies" name="author">
+
+    <!-- Favicon -->
+<link rel="shortcut icon" type="image/x-icon" href="assets/favicon-BfZIYWJw.png">
+
+<!-- Apple Touch Icon -->
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-icon-z_cRtcRT.png">
+    <style>
+        /* Vehicle details: page-scoped "premium" treatment (hero, glass panels, rings, timeline) */
+        #vehicleDetails { --tone: #34d399; }
+
+        .vd-hero {
+            position: relative; isolation: isolate; overflow: hidden; border-radius: 1.25rem; color: #fff;
+            padding: 1.75rem 1.75rem 3.75rem;
+            background:
+                radial-gradient(60% 90% at 92% -10%, rgba(72, 181, 148, .55), transparent 60%),
+                radial-gradient(45% 70% at -5% 110%, rgba(245, 180, 60, .22), transparent 60%),
+                linear-gradient(135deg, #061c16 0%, #0b2f25 48%, #11493a 100%);
+            border: 1px solid rgba(255, 255, 255, .08);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, .12) inset, 0 24px 48px -24px rgba(6, 28, 22, .65);
+        }
+        .vd-hero::before {
+            content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
+            background-size: 38px 38px;
+            -webkit-mask-image: radial-gradient(70% 100% at 80% 0%, #000 0%, transparent 75%);
+            mask-image: radial-gradient(70% 100% at 80% 0%, #000 0%, transparent 75%);
+        }
+        .vd-hero h1 { color: #fff; }
+        .vd-watermark { position: absolute; z-index: -1; inset-inline-end: -1.5rem; bottom: -2.5rem; font-size: 17rem; line-height: 1; color: #fff; opacity: .05; pointer-events: none; }
+        .vd-glass {
+            background: linear-gradient(160deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .05));
+            border: 1px solid rgba(255, 255, 255, .14);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, .16) inset, 0 12px 28px -14px rgba(0, 0, 0, .55); backdrop-filter: blur(14px);
+        }
+        .vd-chip { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .65rem; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: rgba(255, 255, 255, .88); }
+        .vd-pill { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .7rem; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; color: var(--tone); background: color-mix(in oklab, var(--tone) 16%, transparent); border: 1px solid color-mix(in oklab, var(--tone) 38%, transparent); }
+        .vd-btn-solid { display: inline-flex; align-items: center; gap: .5rem; height: 2.5rem; padding: 0 1.1rem; border-radius: .7rem; font-size: 12.5px; font-weight: 700; color: #08281f; background: linear-gradient(180deg, #fff, #dff5ec); box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .55), 0 1px 0 #fff inset; transition: transform .15s; }
+        .vd-btn-solid:hover { transform: translateY(-1px); }
+        .vd-btn-glass { display: inline-flex; align-items: center; gap: .5rem; height: 2.5rem; padding: 0 1.1rem; border-radius: .7rem; font-size: 12.5px; font-weight: 600; color: #fff; transition: background .15s; }
+        .vd-btn-glass:hover { background: rgba(255, 255, 255, .2); }
+
+        .vd-kpis { margin-top: -2.5rem; position: relative; z-index: 2; padding-inline: 1rem; }
+        .vd-kpi { position: relative; overflow: hidden; border-radius: 1rem; padding: 1rem 1.1rem; background: var(--surface-raised); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-lg); }
+        .vd-kpi::after { content: ""; position: absolute; inset-inline: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--color-primary-400), var(--color-primary-600)); opacity: .9; }
+        .vd-kpi-label { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--text-tertiary); }
+        .vd-kpi-value { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: 1.1; letter-spacing: -.02em; margin-top: .35rem; }
+
+        .vd-card { position: relative; border-radius: 1.1rem; background: var(--surface-raised); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, .04)); }
+        .vd-card-title { font-family: var(--font-display); font-weight: 700; font-size: 15px; letter-spacing: -.01em; }
+        .vd-eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--text-tertiary); }
+        .vd-tile { border-radius: .9rem; padding: .9rem; background: var(--surface-sunken); border: 1px solid var(--border-subtle); }
+
+        .vd-route { position: relative; height: 10px; border-radius: 999px; background: var(--surface-sunken); }
+        .vd-route-fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 999px; background: linear-gradient(90deg, var(--color-primary-400), var(--color-primary-600)); box-shadow: 0 0 18px color-mix(in oklab, var(--color-primary-500) 55%, transparent); }
+        .vd-route-truck { position: absolute; top: 50%; width: 30px; height: 30px; margin-inline-start: -15px; transform: translateY(-50%); display: grid; place-items: center; border-radius: 50%; color: #fff; background: var(--color-primary-600); border: 3px solid var(--surface-raised); box-shadow: 0 6px 14px -4px rgba(0, 0, 0, .4); }
+
+        .vd-bar { position: relative; width: 100%; border-radius: .6rem .6rem .25rem .25rem; background: linear-gradient(180deg, var(--color-primary-400), var(--color-primary-600)); transition: filter .15s, transform .15s; }
+        .vd-bar:hover { filter: brightness(1.12); transform: scaleY(1.02); transform-origin: bottom; }
+        .vd-bar.is-peak { background: linear-gradient(180deg, #f5b43c, #d98a06); }
+
+        .vd-timeline { position: relative; }
+        .vd-timeline::before { content: ""; position: absolute; inset-inline-start: 17px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--color-primary-300), var(--border-subtle)); }
+        .vd-dot { position: relative; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--surface-raised); border: 2px solid var(--color-primary-400); color: var(--color-primary-600); }
+
+        .vd-driver-band { height: 84px; border-radius: 1.1rem 1.1rem 0 0; background: radial-gradient(70% 140% at 100% 0%, rgba(72, 181, 148, .6), transparent 60%), linear-gradient(135deg, #0b2f25, #146553); }
+        .vd-map { position: relative; height: 168px; border-radius: .9rem; overflow: hidden; background: linear-gradient(160deg, color-mix(in oklab, var(--color-primary-500) 9%, var(--surface-sunken)), var(--surface-sunken)); border: 1px solid var(--border-subtle); }
+
+        .vd-doc { display: flex; align-items: center; gap: .75rem; padding: .7rem .8rem; border-radius: .8rem; background: var(--surface-sunken); border: 1px solid var(--border-subtle); }
+
+        @media (max-width: 640px) {
+            .vd-hero { padding: 1.25rem 1.1rem 3.5rem; }
+            .vd-watermark { font-size: 11rem; }
+            .vd-kpis { padding-inline: .5rem; }
+        }
+    </style>
+
+  <script type="module" crossorigin src="assets/script-LRCC-gxy.js"></script>
+  <link rel="stylesheet" crossorigin href="assets/script-CByqw742.css">
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <!-- ================= SIDEBAR ================= -->
+<aside class="app-sidebar sidebar-pattern scroll-thin" id="appSidebar" aria-label="Sidebar">
+
+  <!-- Logo + collapse toggle -->
+  <div class="flex items-center justify-between h-16 px-4 shrink-0 border-b border-[var(--sidebar-border)]">
+    <a href="index.html" class="flex items-center gap-2.5 min-w-0 rounded-xl px-2.5 py-1.5">
+      <img src="assets/logo-CJz3JuiL.svg" alt="Dreams Core logo" class="sidebar-logo-full max-w-[150px] object-contain shrink-0">
+      <img src="data:image/svg+xml,%3csvg%20width='374'%20height='374'%20viewBox='0%200%20374%20374'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M187%2022L329.894%20104.5V269.5L187%20352L44.1058%20269.5V104.5L187%2022Z'%20fill='white'/%3e%3cpath%20d='M187%2063.3162L294.113%20125.158V248.842L187%20310.684L79.8868%20248.842V125.158L187%2063.3162Z'%20fill='%23141414'/%3e%3cpath%20d='M187%2099.3354L262.92%20143.168V230.832L187%20274.665L111.08%20230.832V143.168L187%2099.3354Z'%20fill='%2340BFA6'/%3e%3ccircle%20cx='187'%20cy='187'%20r='30.9872'%20fill='%2340916C'/%3e%3c/svg%3e" alt="Dreams Core logo" class="sidebar-logo-small size-8 object-contain shrink-0 hidden">
+    </a>
+    <button type="button" id="sidebarCollapseBtn" class="header-icon-btn !text-white/60 hover:!text-white hover:!bg-white/10 !size-8 shrink-0" aria-label="Collapse sidebar">
+      <i class="icon-panel-left-close text-[17px]"></i>
+    </button>
+  </div>
+
+  <!-- Favorites -->
+  <!-- Main navigation (Favorites scrolls together with the rest of the menu) -->
+  <nav class="sidebar-inner flex-1 overflow-y-auto scroll-thin px-3 pb-4 mt-1" aria-label="Sidebar navigation">
+
+    <div class="sidebar-favorites pt-2">
+      <ul>
+        <li class="has-submenu is-open">
+          <button type="button" class="sidebar-link w-full !px-1.5" data-submenu-toggle>
+            <span class="text-[10.5px] font-semibold uppercase tracking-wide flex-1 text-start text-[rgb(255_255_255_/_0.4)]">Favorites</span>
+            <span class="grid place-items-center size-4.5 rounded-full text-[10px] font-semibold me-1 bg-[rgb(255_255_255_/_0.12)] text-[rgb(255_255_255_/_0.7)]">6</span>
+            <i class="icon-chevron-right sidebar-chevron text-[11px]"></i>
+          </button>
+          <div class="sidebar-submenu !ms-0 !ps-0 favorite-tile-panel">
+            <div class="grid grid-cols-2 gap-2 pt-1 pb-1">
+              <a href="index.html" class="favorite-tile is-active">
+                <i class="ph ph-star favorite-tile-star"></i>
+                <span class="grid place-items-center size-9 rounded-lg badge-solid-primary"><i class="icon-layout-dashboard text-[15px]"></i></span>
+                <span class="text-[11px] font-medium text-center truncate w-full">Dashboard</span>
+              </a>
+              <a href="patients.html" class="favorite-tile">
+                <i class="ph ph-star favorite-tile-star"></i>
+                <span class="grid place-items-center size-9 rounded-lg badge-solid-info"><i class="icon-user text-[15px]"></i></span>
+                <span class="text-[11px] font-medium text-center truncate w-full">All Patients</span>
+              </a>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-2 hidden" data-favorites-extra>
+              <a href="appointments.html" class="favorite-tile">
+                <i class="ph ph-star favorite-tile-star"></i>
+                <span class="grid place-items-center size-9 rounded-lg badge-solid-accent"><i class="icon-calendar-days text-[15px]"></i></span>
+                <span class="text-[11px] font-medium text-center truncate w-full">Appointments</span>
+              </a>
+              <a href="emergency.html" class="favorite-tile">
+                <i class="ph ph-star favorite-tile-star"></i>
+                <span class="grid place-items-center size-9 rounded-lg badge-solid-danger"><i class="icon-alert-triangle text-[15px]"></i></span>
+                <span class="text-[11px] font-medium text-center truncate w-full">Emergency</span>
+              </a>
+              <a href="billing.html" class="favorite-tile">
+                <i class="ph ph-star favorite-tile-star"></i>
+                <span class="grid place-items-center size-9 rounded-lg badge-solid-warning"><i class="icon-wallet text-[15px]"></i></span>
+                <span class="text-[11px] font-medium text-center truncate w-full">Billing</span>
+              </a>
+              <a href="doctor-directory.html" class="favorite-tile">
+                <i class="ph ph-star favorite-tile-star"></i>
+                <span class="grid place-items-center size-9 rounded-lg badge-solid-success"><i class="icon-stethoscope text-[15px]"></i></span>
+                <span class="text-[11px] font-medium text-center truncate w-full">Doctors</span>
+              </a>
+            </div>
+            <button type="button" class="w-full text-center text-[11px] font-semibold mt-2 py-1 text-[var(--color-primary-400)]" data-favorites-more>
+              View 4 more <i class="icon-chevron-down text-[9px]"></i>
+            </button>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <ul id="sidebarMenu" role="menu" aria-label="Main navigation">
+
+      <li class="sidebar-group-title">Main</li>
+
+      <li class="has-submenu is-open">
+        <button type="button" class="sidebar-link w-full" data-submenu-toggle>
+          <i class="icon-layout-dashboard text-[16px]"></i>
+          <span class="sidebar-label">Dashboards</span>
+          <i class="icon-chevron-right sidebar-chevron text-[11px]"></i>
+        </button>
+        <ul class="sidebar-submenu">
+          <li><a href="index.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Ecommerce</span></a></li>
+          <li><a href="ai-analytics.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">AI Analytics</span><span class="sidebar-badge badge-accent sidebar-meta">NEW</span></a></li>
+          <li><a href="analytics-ecommerce.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Business Intelligence</span></a></li>
+          <li><a href="sales-analytics.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Sales Analytics</span></a></li>
+          <li><a href="project-management.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Project Management</span></a></li>
+          <li><a href="finance-dashboard.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Finance</span></a></li>
+          <li><a href="accounting-dashboard.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Accounting</span></a></li>
+          <li><a href="banking-dashboard.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Banking</span></a></li>
+          <li><a href="crypto-analytics.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Crypto Analytics</span></a></li>
+          <li><a href="logistics-dashboard.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Logistics</span></a></li>
+          <li><a href="real-estate-dashboard.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Real Estate</span></a></li>
+          <li><a href="hospital-management.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Hospital Management</span></a></li>
+          <li><a href="school-management.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">School Management</span></a></li>
+          <li><a href="lms-analytics.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">LMS Analytics</span></a></li>
+          <li><a href="hotel-management.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Hotel Management</span></a></li>
+          <li><a href="restaurant-pos.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Restaurant POS</span></a></li>
+          <li><a href="food-delivery.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Food Delivery</span></a></li>
+          <li><a href="travel-booking.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Travel &amp; Booking</span></a></li>
+          <li><a href="seo-analytics-dashboard.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">SEO Analytics</span></a></li>
+          <li><a href="crm-dashboard.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">CRM</span></a></li>
+          <li><a href="hrm-dashboard.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">HRM</span></a></li>
+        </ul>
+      </li>
+
+      <li class="has-submenu">
+        <button type="button" class="sidebar-link w-full" data-submenu-toggle>
+          <i class="icon-app-window text-[16px]"></i>
+          <span class="sidebar-label">Applications</span>
+          <i class="icon-chevron-right sidebar-chevron text-[11px]"></i>
+        </button>
+        <ul class="sidebar-submenu">
+          <li><a href="chat.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Chat</span></a></li>
+          <li><a href="ai-chat.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">AI Chat</span></a></li>
+          <li class="has-submenu">
+            <button type="button" class="sidebar-link w-full !text-[12.5px]" data-submenu-toggle>
+              <span class="sidebar-label">Calls</span>
+              <i class="icon-chevron-right sidebar-chevron text-[11px]"></i>
+            </button>
+            <ul class="sidebar-submenu">
+              <li><a href="voice-call.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Voice Call</span></a></li>
+              <li><a href="video-call.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Video Call</span></a></li>
+            </ul>
+          </li>
+          <li><a href="calendar.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Calendar</span></a></li>
+          <li><a href="email.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Email</span></a></li>
+          <li><a href="file-manager.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">File Manager</span></a></li>
+          <li><a href="kanban-board.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Kanban</span></a></li>
+          <li><a href="notes.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Notes</span></a></li>
+          <li><a href="todo.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">To Do</span></a></li>
+          <li><a href="workflow-approvals.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Workflow &amp; Approvals</span></a></li>
+        </ul>
+      </li>
+
+      <li class="has-submenu group">
+        <button type="button" class="sidebar-link w-full" data-submenu-toggle>
+          <i class="icon-layout-template text-[16px]"></i>
+          <span class="sidebar-label">Layouts</span>
+          <i class="icon-chevron-right sidebar-chevron text-[11px]"></i>
+        </button>
+        <ul class="sidebar-submenu group-[.is-open]:max-h-[1500px]">
+          <li><a href="layout-detached-sidebar.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Detached Sidebar</span></a></li>
+          <li><a href="layout-two-sidebar.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Two Sidebar Layout</span></a></li>
+          <li><a href="layout-horizontal-menu.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Horizontal Menu Layout</span></a></li>
+          <li><a href="layout-stacked-header.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Stacked Header Layout</span></a></li>
+          <li><a href="layout-transparent-header.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Transparent Header Layout</span></a></li>
+          <li><a href="layout-fullscreen.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Fullscreen Layout</span></a></li>
+          <li><a href="layout-container.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Container Layout</span></a></li>
+          <li><a href="layout-wide.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Wide Layout</span></a></li>
+          <li><a href="layout-right-sidebar.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Right Sidebar Layout</span></a></li>
+          <li><a href="layout-rtl.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">RTL Layout</span></a></li>
+          <li><a href="layout-bottom-navigation.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Bottom Navigation Layout</span></a></li>
+          <li><a href="layout-dark-mode.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Dark Mode Layout</span></a></li>
+        </ul>
+      </li>
+
+      <li class="sidebar-group-title">Ecommerce</li>
+
+      <li><a href="storefront.html" class="sidebar-link"><i class="icon-store text-[16px]"></i><span class="sidebar-label">Storefront</span></a></li>
+      <li><a href="products-list.html" class="sidebar-link"><i class="icon-package text-[16px]"></i><span class="sidebar-label">Products</span></a></li>
+      <li><a href="orders.html" class="sidebar-link"><i class="icon-shopping-bag text-[16px]"></i><span class="sidebar-label">Orders</span></a></li>
+      <li><a href="categories.html" class="sidebar-link"><i class="icon-tag text-[16px]"></i><span class="sidebar-label">Categories</span></a></li>
+      <li><a href="reviews.html" class="sidebar-link"><i class="icon-star text-[16px]"></i><span class="sidebar-label">Reviews</span></a></li>
+
+      <li class="sidebar-group-title">Business Intelligence</li>
+
+      <li><a href="bi-overview.html" class="sidebar-link"><i class="icon-gauge-circle text-[16px]"></i><span class="sidebar-label">BI Overview</span></a></li>
+      <li><a href="data-sources.html" class="sidebar-link"><i class="icon-database text-[16px]"></i><span class="sidebar-label">Data Sources</span></a></li>
+      <li><a href="kpi-builder.html" class="sidebar-link"><i class="icon-bar-chart-4 text-[16px]"></i><span class="sidebar-label">KPI Builder</span></a></li>
+      <li><a href="insights.html" class="sidebar-link"><i class="icon-lightbulb text-[16px]"></i><span class="sidebar-label">Insights</span></a></li>
+
+      <li class="sidebar-group-title">Sales Analytics</li>
+
+      <li><a href="leads.html" class="sidebar-link"><i class="icon-target text-[16px]"></i><span class="sidebar-label">Leads</span></a></li>
+      <li><a href="deals.html" class="sidebar-link"><i class="icon-handshake text-[16px]"></i><span class="sidebar-label">Deals</span></a></li>
+      <li><a href="quotations.html" class="sidebar-link"><i class="icon-receipt-text text-[16px]"></i><span class="sidebar-label">Quotations</span></a></li>
+      <li><a href="pipeline.html" class="sidebar-link"><i class="icon-workflow text-[16px]"></i><span class="sidebar-label">Pipeline</span></a></li>
+
+      <li class="sidebar-group-title">Logistics</li>
+
+      <li><a href="inventory.html" class="sidebar-link"><i class="icon-boxes text-[16px]"></i><span class="sidebar-label">Inventory</span></a></li>
+      <li><a href="stock-transfer.html" class="sidebar-link"><i class="icon-arrow-left-right text-[16px]"></i><span class="sidebar-label">Stock Transfer</span></a></li>
+      <li><a href="purchase-orders.html" class="sidebar-link"><i class="icon-clipboard-check text-[16px]"></i><span class="sidebar-label">Purchase Orders</span></a></li>
+      <li><a href="suppliers.html" class="sidebar-link"><i class="icon-truck text-[16px]"></i><span class="sidebar-label">Suppliers</span></a></li>
+      <li><a href="logistics-vehicles.html" class="sidebar-link"><i class="icon-van text-[16px]"></i><span class="sidebar-label">Vehicles</span></a></li>
+      <li><a href="shipments.html" class="sidebar-link"><i class="icon-container text-[16px]"></i><span class="sidebar-label">Shipments</span></a></li>
+
+      <li class="sidebar-group-title">Real Estate</li>
+
+      <li><a href="real-estate-properties.html" class="sidebar-link"><i class="icon-building-2 text-[16px]"></i><span class="sidebar-label">Properties</span></a></li>
+      <li><a href="real-estate-listings.html" class="sidebar-link"><i class="icon-layout-list text-[16px]"></i><span class="sidebar-label">Property Listings</span></a></li>
+      <li><a href="real-estate-agents.html" class="sidebar-link"><i class="icon-users-round text-[16px]"></i><span class="sidebar-label">Agents</span></a></li>
+      <li><a href="real-estate-leads.html" class="sidebar-link"><i class="icon-contact text-[16px]"></i><span class="sidebar-label">Leads</span></a></li>
+
+      <li class="sidebar-group-title">CRM</li>
+
+      <li><a href="customer-segments.html" class="sidebar-link"><i class="icon-users text-[16px]"></i><span class="sidebar-label">Customer Segments</span></a></li>
+      <li><a href="companies.html" class="sidebar-link"><i class="icon-building-2 text-[16px]"></i><span class="sidebar-label">Companies</span></a></li>
+      <li><a href="activities.html" class="sidebar-link"><i class="icon-history text-[16px]"></i><span class="sidebar-label">Activities</span></a></li>
+      <li><a href="calls-emails.html" class="sidebar-link"><i class="icon-phone-call text-[16px]"></i><span class="sidebar-label">Calls &amp; Emails</span></a></li>
+
+      <li class="sidebar-group-title">Project Management</li>
+
+      <li><a href="projects.html" class="sidebar-link"><i class="icon-gantt-chart-square text-[16px]"></i><span class="sidebar-label">Projects</span></a></li>
+      <li><a href="tasks.html" class="sidebar-link"><i class="icon-list-todo text-[16px]"></i><span class="sidebar-label">Tasks</span></a></li>
+      <li><a href="team.html" class="sidebar-link"><i class="icon-users-round text-[16px]"></i><span class="sidebar-label">Team</span></a></li>
+      <li><a href="timesheets.html" class="sidebar-link"><i class="icon-calendar-clock text-[16px]"></i><span class="sidebar-label">Timesheets</span></a></li>
+
+      <li class="sidebar-group-title">Finance</li>
+
+      <li><a href="accounts.html" class="sidebar-link"><i class="icon-landmark text-[16px]"></i><span class="sidebar-label">Accounts</span></a></li>
+      <li><a href="transactions-list.html" class="sidebar-link"><i class="icon-coins text-[16px]"></i><span class="sidebar-label">Transactions</span></a></li>
+      <li><a href="budgets.html" class="sidebar-link"><i class="icon-piggy-bank text-[16px]"></i><span class="sidebar-label">Budgets</span></a></li>
+      <li><a href="expenses-list.html" class="sidebar-link"><i class="icon-wallet text-[16px]"></i><span class="sidebar-label">Expenses</span></a></li>
+
+      <li class="sidebar-group-title">Accounting</li>
+
+      <li><a href="ledger-explorer.html" class="sidebar-link"><i class="icon-calculator text-[16px]"></i><span class="sidebar-label">Ledger</span></a></li>
+      <li><a href="invoice-workspace.html" class="sidebar-link"><i class="icon-receipt-euro text-[16px]"></i><span class="sidebar-label">Invoices</span></a></li>
+      <li><a href="tax-filing-center.html" class="sidebar-link"><i class="icon-file-search text-[16px]"></i><span class="sidebar-label">Tax Reports</span></a></li>
+      <li><a href="match-center.html" class="sidebar-link"><i class="icon-arrow-right-left text-[16px]"></i><span class="sidebar-label">Reconciliation</span></a></li>
+
+      <li class="sidebar-group-title">Banking</li>
+
+      <li><a href="bank-workspace.html" class="sidebar-link"><i class="icon-landmark text-[16px]"></i><span class="sidebar-label">Accounts</span></a></li>
+      <li><a href="card-gallery.html" class="sidebar-link"><i class="icon-wallet-cards text-[16px]"></i><span class="sidebar-label">Cards</span></a></li>
+      <li><a href="transfer-center.html" class="sidebar-link"><i class="icon-send-to-back text-[16px]"></i><span class="sidebar-label">Transfers</span></a></li>
+      <li><a href="loan-workspace.html" class="sidebar-link"><i class="icon-scale text-[16px]"></i><span class="sidebar-label">Loans</span></a></li>
+      <li><a href="international-wires.html" class="sidebar-link"><i class="icon-globe text-[16px]"></i><span class="sidebar-label">Int'l Wires</span></a></li>
+
+      <li class="sidebar-group-title">Crypto Analytics</li>
+
+      <li><a href="portfolio-explorer.html" class="sidebar-link"><i class="icon-wallet-minimal text-[16px]"></i><span class="sidebar-label">Portfolio</span></a></li>
+      <li><a href="watchlist.html" class="sidebar-link"><i class="icon-bitcoin text-[16px]"></i><span class="sidebar-label">Market Watch</span></a></li>
+      <li><a href="crypto-predictions.html" class="sidebar-link"><i class="icon-trending-up text-[16px]"></i><span class="sidebar-label">Trends</span></a></li>
+      <li><a href="secure-wallet.html" class="sidebar-link"><i class="icon-vault text-[16px]"></i><span class="sidebar-label">Vault</span></a></li>
+
+      <li class="sidebar-group-title">Hospital Management</li>
+
+      <li><a href="patients.html" class="sidebar-link"><i class="icon-user-round-check text-[16px]"></i><span class="sidebar-label">Patients</span></a></li>
+      <li><a href="doctor-directory.html" class="sidebar-link"><i class="icon-stethoscope text-[16px]"></i><span class="sidebar-label">Doctors</span></a></li>
+      <li><a href="appointments.html" class="sidebar-link"><i class="icon-calendar-heart text-[16px]"></i><span class="sidebar-label">Appointments</span></a></li>
+      <li><a href="floor-layout.html" class="sidebar-link"><i class="icon-bed text-[16px]"></i><span class="sidebar-label">Wards &amp; Beds</span></a></li>
+      <li><a href="medicine-catalog.html" class="sidebar-link"><i class="icon-pill text-[16px]"></i><span class="sidebar-label">Pharmacy</span></a></li>
+      <li><a href="emergency.html" class="sidebar-link"><i class="icon-ambulance text-[16px]"></i><span class="sidebar-label">Ambulance</span></a></li>
+      <li><a href="billing.html" class="sidebar-link"><i class="icon-receipt-text text-[16px]"></i><span class="sidebar-label">Billing</span></a></li>
+
+      <li class="sidebar-group-title">School Management</li>
+
+      <li><a href="student-directory.html" class="sidebar-link"><i class="icon-graduation-cap text-[16px]"></i><span class="sidebar-label">Students</span></a></li>
+      <li><a href="class-workspace.html" class="sidebar-link"><i class="icon-school text-[16px]"></i><span class="sidebar-label">Classes</span></a></li>
+      <li><a href="attendance-list.html" class="sidebar-link"><i class="icon-calendar-clock text-[16px]"></i><span class="sidebar-label">Attendance</span></a></li>
+      <li><a href="exam-planner.html" class="sidebar-link"><i class="icon-clipboard-check text-[16px]"></i><span class="sidebar-label">Exams</span></a></li>
+
+      <li class="sidebar-group-title">LMS Analytics</li>
+
+      <li><a href="course-catalog.html" class="sidebar-link"><i class="icon-book-open-check text-[16px]"></i><span class="sidebar-label">Courses</span></a></li>
+      <li><a href="learner-profile.html" class="sidebar-link"><i class="icon-users-round text-[16px]"></i><span class="sidebar-label">Learners</span></a></li>
+      <li><a href="quiz-builder.html" class="sidebar-link"><i class="icon-clipboard-check text-[16px]"></i><span class="sidebar-label">Assessments</span></a></li>
+      <li><a href="lms-activity-feed.html" class="sidebar-link"><i class="icon-bar-chart-4 text-[16px]"></i><span class="sidebar-label">Engagement</span></a></li>
+
+      <li class="sidebar-group-title">Hotel Management</li>
+
+      <li><a href="room-explorer.html" class="sidebar-link"><i class="icon-bed-double text-[16px]"></i><span class="sidebar-label">Rooms</span></a></li>
+      <li><a href="reservation-timeline.html" class="sidebar-link"><i class="icon-concierge-bell text-[16px]"></i><span class="sidebar-label">Reservations</span></a></li>
+      <li><a href="guest-directory.html" class="sidebar-link"><i class="icon-users-round text-[16px]"></i><span class="sidebar-label">Guests</span></a></li>
+      <li><a href="housekeeping-task-board.html" class="sidebar-link"><i class="icon-hotel text-[16px]"></i><span class="sidebar-label">Housekeeping</span></a></li>
+
+      <li class="sidebar-group-title">Restaurant POS</li>
+
+      <li><a href="order-board.html" class="sidebar-link"><i class="icon-utensils-crossed text-[16px]"></i><span class="sidebar-label">Orders</span></a></li>
+      <li><a href="menu-builder.html" class="sidebar-link"><i class="icon-cooking-pot text-[16px]"></i><span class="sidebar-label">Menu</span></a></li>
+      <li><a href="table-floor-map.html" class="sidebar-link"><i class="icon-table text-[16px]"></i><span class="sidebar-label">Tables</span></a></li>
+      <li><a href="kds-queue.html" class="sidebar-link"><i class="icon-soup text-[16px]"></i><span class="sidebar-label">Kitchen Display</span></a></li>
+
+      <li class="sidebar-group-title">Food Delivery</li>
+
+      <li><a href="live-map.html" class="sidebar-link"><i class="icon-bike text-[16px]"></i><span class="sidebar-label">Live Orders</span></a></li>
+      <li><a href="rider-profile.html" class="sidebar-link"><i class="icon-users-round text-[16px]"></i><span class="sidebar-label">Riders</span></a></li>
+      <li><a href="partner-restaurant-profile.html" class="sidebar-link"><i class="icon-store text-[16px]"></i><span class="sidebar-label">Restaurants</span></a></li>
+      <li><a href="delivery-zones-map.html" class="sidebar-link"><i class="icon-map text-[16px]"></i><span class="sidebar-label">Delivery Zones</span></a></li>
+
+      <li class="sidebar-group-title">Travel &amp; Booking</li>
+
+      <li><a href="flights-list.html" class="sidebar-link"><i class="icon-plane text-[16px]"></i><span class="sidebar-label">Flights</span></a></li>
+      <li><a href="cabs-list.html" class="sidebar-link"><i class="icon-car text-[16px]"></i><span class="sidebar-label">Cabs</span></a></li>
+      <li><a href="cruises-list.html" class="sidebar-link"><i class="icon-ship text-[16px]"></i><span class="sidebar-label">Cruises</span></a></li>
+      <li><a href="trips-list.html" class="sidebar-link"><i class="icon-briefcase text-[16px]"></i><span class="sidebar-label">Trips</span></a></li>
+      <li><a href="bookings-list.html" class="sidebar-link"><i class="icon-ticket-check text-[16px]"></i><span class="sidebar-label">Bookings</span></a></li>
+      <li><a href="itineraries-list.html" class="sidebar-link"><i class="icon-map text-[16px]"></i><span class="sidebar-label">Itineraries</span></a></li>
+
+      <li class="sidebar-group-title">SEO Analytics</li>
+
+      <li><a href="keywords-list.html" class="sidebar-link"><i class="icon-search-check text-[16px]"></i><span class="sidebar-label">Keyword Rank</span></a></li>
+      <li><a href="backlinks-list.html" class="sidebar-link"><i class="icon-link-2 text-[16px]"></i><span class="sidebar-label">Backlinks</span></a></li>
+      <li><a href="site-audits-list.html" class="sidebar-link"><i class="icon-file-search text-[16px]"></i><span class="sidebar-label">Site Audit</span></a></li>
+      <li><a href="traffic-overview.html" class="sidebar-link"><i class="icon-globe text-[16px]"></i><span class="sidebar-label">Traffic</span></a></li>
+
+      <li class="sidebar-group-title">HRM</li>
+
+      <li><a href="employees-list.html" class="sidebar-link"><i class="icon-users-round text-[16px]"></i><span class="sidebar-label">Employees</span></a></li>
+      <li><a href="payroll-list.html" class="sidebar-link"><i class="icon-banknote text-[16px]"></i><span class="sidebar-label">Payroll</span></a></li>
+      <li><a href="leave-requests-list.html" class="sidebar-link"><i class="icon-plane-takeoff text-[16px]"></i><span class="sidebar-label">Leave Requests</span></a></li>
+      <li><a href="reviews-list.html" class="sidebar-link"><i class="icon-award text-[16px]"></i><span class="sidebar-label">Performance Reviews</span></a></li>
+
+      <li class="sidebar-group-title">AI Analytics</li>
+
+      <li><a href="insights-list.html" class="sidebar-link"><i class="icon-sparkle text-[16px]"></i><span class="sidebar-label">AI Insights</span></a></li>
+      <li><a href="chatbot-conversations.html" class="sidebar-link"><i class="icon-bot text-[16px]"></i><span class="sidebar-label">Chatbot Assistant</span></a></li>
+      <li><a href="predictions-list.html" class="sidebar-link"><i class="icon-brain text-[16px]"></i><span class="sidebar-label">Predictions</span></a></li>
+      <li><a href="model-settings-list.html" class="sidebar-link"><i class="icon-cpu text-[16px]"></i><span class="sidebar-label">Model Settings</span></a></li>
+
+      <li class="sidebar-group-title">Management</li>
+
+      <li>
+        <a href="customer-explorer.html" class="sidebar-link">
+          <i class="icon-users text-[16px]"></i><span class="sidebar-label">Customers</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="customer-invoices.html" class="sidebar-link">
+          <i class="icon-receipt text-[16px]"></i><span class="sidebar-label">Invoices</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="payment-center.html" class="sidebar-link">
+          <i class="icon-credit-card text-[16px]"></i><span class="sidebar-label">Payments</span>
+        </a>
+      </li>
+
+      <li class="has-submenu">
+        <button type="button" class="sidebar-link w-full" data-submenu-toggle>
+          <i class="icon-shield-check text-[16px]"></i>
+          <span class="sidebar-label">Users &amp; Access</span>
+          <i class="icon-chevron-right sidebar-chevron text-[11px]"></i>
+        </button>
+        <ul class="sidebar-submenu">
+          <li><a href="user-directory.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Users</span></a></li>
+          <li><a href="role-builder.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Roles</span></a></li>
+          <li><a href="permission-matrix.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Permissions</span></a></li>
+        </ul>
+      </li>
+
+      <li class="sidebar-group-title">Reports</li>
+
+      <li class="has-submenu">
+        <button type="button" class="sidebar-link w-full" data-submenu-toggle>
+          <i class="icon-shopping-bag text-[16px]"></i>
+          <span class="sidebar-label">Sales &amp; Ecommerce</span>
+          <i class="icon-chevron-right sidebar-chevron text-[11px]"></i>
+        </button>
+        <ul class="sidebar-submenu">
+          <li><a href="sales-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Sales</span></a></li>
+          <li><a href="revenue-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Revenue</span></a></li>
+          <li><a href="product-performance-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Product Performance</span></a></li>
+          <li><a href="order-summary-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Order Summary</span></a></li>
+          <li><a href="discount-coupon-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Discount &amp; Coupon</span></a></li>
+          <li><a href="customer-purchase-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Customer Purchase</span></a></li>
+          <li><a href="cart-abandonment-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Cart Abandonment</span></a></li>
+        </ul>
+      </li>
+
+      <li class="has-submenu">
+        <button type="button" class="sidebar-link w-full" data-submenu-toggle>
+          <i class="icon-boxes text-[16px]"></i>
+          <span class="sidebar-label">Inventory &amp; Logistics</span>
+          <i class="icon-chevron-right sidebar-chevron text-[11px]"></i>
+        </button>
+        <ul class="sidebar-submenu">
+          <li><a href="stock-summary-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Stock Summary</span></a></li>
+          <li><a href="stock-movement-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Stock Movement</span></a></li>
+          <li><a href="purchase-order-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Purchase Order</span></a></li>
+          <li><a href="supplier-performance-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Supplier Performance</span></a></li>
+          <li><a href="shipment-delivery-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Shipment / Delivery</span></a></li>
+        </ul>
+      </li>
+
+      <li class="has-submenu">
+        <button type="button" class="sidebar-link w-full" data-submenu-toggle>
+          <i class="icon-handshake text-[16px]"></i>
+          <span class="sidebar-label">CRM &amp; Sales Pipeline</span>
+          <i class="icon-chevron-right sidebar-chevron text-[11px]"></i>
+        </button>
+        <ul class="sidebar-submenu">
+          <li><a href="lead-conversion-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Lead Conversion</span></a></li>
+          <li><a href="deals-pipeline-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Deals Pipeline</span></a></li>
+          <li><a href="sales-rep-performance-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Sales Rep Performance</span></a></li>
+          <li><a href="crm-activity-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Activity</span></a></li>
+        </ul>
+      </li>
+
+      <li class="has-submenu">
+        <button type="button" class="sidebar-link w-full" data-submenu-toggle>
+          <i class="icon-users text-[16px]"></i>
+          <span class="sidebar-label">HRM</span>
+          <i class="icon-chevron-right sidebar-chevron text-[11px]"></i>
+        </button>
+        <ul class="sidebar-submenu">
+          <li><a href="hr-attendance-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Attendance</span></a></li>
+          <li><a href="payroll-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Payroll</span></a></li>
+          <li><a href="leave-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Leave</span></a></li>
+          <li><a href="employee-performance-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Employee Performance</span></a></li>
+        </ul>
+      </li>
+
+      <li class="has-submenu">
+        <button type="button" class="sidebar-link w-full" data-submenu-toggle>
+          <i class="icon-gantt-chart-square text-[16px]"></i>
+          <span class="sidebar-label">Project Management</span>
+          <i class="icon-chevron-right sidebar-chevron text-[11px]"></i>
+        </button>
+        <ul class="sidebar-submenu">
+          <li><a href="project-progress-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Project Progress</span></a></li>
+          <li><a href="task-completion-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Task Completion</span></a></li>
+          <li><a href="time-tracking-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Time Tracking</span></a></li>
+          <li><a href="resource-utilization-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Resource Utilization</span></a></li>
+        </ul>
+      </li>
+
+      <li class="has-submenu">
+        <button type="button" class="sidebar-link w-full" data-submenu-toggle>
+          <i class="icon-headset text-[16px]"></i>
+          <span class="sidebar-label">Support / Helpdesk</span>
+          <i class="icon-chevron-right sidebar-chevron text-[11px]"></i>
+        </button>
+        <ul class="sidebar-submenu">
+          <li><a href="ticket-summary-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Ticket Summary</span></a></li>
+          <li><a href="agent-performance-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Agent Performance</span></a></li>
+          <li><a href="sla-compliance-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">SLA Compliance</span></a></li>
+        </ul>
+      </li>
+
+      <li class="has-submenu">
+        <button type="button" class="sidebar-link w-full" data-submenu-toggle>
+          <i class="icon-layout-grid text-[16px]"></i>
+          <span class="sidebar-label">General</span>
+          <i class="icon-chevron-right sidebar-chevron text-[11px]"></i>
+        </button>
+        <ul class="sidebar-submenu">
+          <li><a href="traffic-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Traffic</span></a></li>
+          <li><a href="user-activity-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">User Activity</span></a></li>
+          <li><a href="audit-log-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Audit Log</span></a></li>
+          <li><a href="system-usage-report.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">System Usage</span></a></li>
+          <li><a href="report-builder.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Custom Report Builder</span></a></li>
+        </ul>
+      </li>
+
+      <li class="sidebar-group-title">Insights</li>
+
+      <li>
+        <a href="activity-log.html" class="sidebar-link">
+          <i class="icon-activity text-[16px]"></i><span class="sidebar-label">Activity Log</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="audit-log.html" class="sidebar-link">
+          <i class="icon-file-clock text-[16px]"></i><span class="sidebar-label">Audit Log</span>
+        </a>
+      </li>
+
+      <li class="sidebar-group-title">UI Interface</li>
+
+      <li class="has-submenu">
+        <button type="button" class="sidebar-link w-full" data-submenu-toggle>
+          <i class="icon-layout-grid text-[16px]"></i>
+          <span class="sidebar-label">Base UI</span>
+          <i class="icon-chevron-right sidebar-chevron text-[11px]"></i>
+        </button>
+        <ul class="sidebar-submenu">
+          <li><a href="ui-alerts.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Alerts</span></a></li>
+          <li><a href="ui-accordion.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Accordion</span></a></li>
+          <li><a href="ui-avatar.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Avatar</span></a></li>
+          <li><a href="ui-badges.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Badges</span></a></li>
+          <li><a href="ui-buttons.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Buttons</span></a></li>
+          <li><a href="ui-buttons-group.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Button Group</span></a></li>
+          <li><a href="ui-breadcrumb.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Breadcrumb</span></a></li>
+          <li><a href="ui-cards.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Card</span></a></li>
+          <li><a href="ui-colors.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Colors</span></a></li>
+          <li><a href="ui-collapse.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Collapse</span></a></li>
+          <li><a href="ui-dropdowns.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Dropdowns</span></a></li>
+          <li><a href="ui-grid.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Grid</span></a></li>
+          <li><a href="ui-images.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Images</span></a></li>
+          <li><a href="ui-modals.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Modals</span></a></li>
+          <li><a href="ui-offcanvas.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Offcanvas</span></a></li>
+          <li><a href="ui-pagination.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Pagination</span></a></li>
+          <li><a href="ui-popovers.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Popovers</span></a></li>
+          <li><a href="ui-progress.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Progress</span></a></li>
+          <li><a href="ui-nav-tabs.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Tabs</span></a></li>
+          <li><a href="ui-typography.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Typography</span></a></li>
+        </ul>
+      </li>
+
+      <li class="has-submenu">
+        <button type="button" class="sidebar-link w-full" data-submenu-toggle>
+          <i class="icon-sparkles text-[16px]"></i>
+          <span class="sidebar-label">Advanced UI</span>
+          <i class="icon-chevron-right sidebar-chevron text-[11px]"></i>
+        </button>
+        <ul class="sidebar-submenu">
+          <li><a href="ui-dragula.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Dragula</span></a></li>
+          <li><a href="ui-clipboard.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Clipboard</span></a></li>
+          <li><a href="ui-rangeslider.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Range Slider</span></a></li>
+          <li><a href="ui-lightbox.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Lightbox</span></a></li>
+        </ul>
+      </li>
+
+      <li class="has-submenu">
+        <button type="button" class="sidebar-link w-full" data-submenu-toggle>
+          <i class="icon-notebook-pen text-[16px]"></i>
+          <span class="sidebar-label">Forms</span>
+          <i class="icon-chevron-right sidebar-chevron text-[11px]"></i>
+        </button>
+        <ul class="sidebar-submenu">
+          <li><a href="form-elements.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Form Elements</span></a></li>
+          <li><a href="form-select2.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Select2</span></a></li>
+          <li><a href="form-pickers.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Form Picker</span></a></li>
+        </ul>
+      </li>
+
+      <li class="has-submenu">
+        <button type="button" class="sidebar-link w-full" data-submenu-toggle>
+          <i class="icon-table text-[16px]"></i>
+          <span class="sidebar-label">Tables</span>
+          <i class="icon-chevron-right sidebar-chevron text-[11px]"></i>
+        </button>
+        <ul class="sidebar-submenu">
+          <li><a href="tables-basic.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Basic Tables</span></a></li>
+          <li><a href="data-tables.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Data Table</span></a></li>
+        </ul>
+      </li>
+
+      <li class="has-submenu">
+        <button type="button" class="sidebar-link w-full" data-submenu-toggle>
+          <i class="icon-pie-chart text-[16px]"></i>
+          <span class="sidebar-label">Charts</span>
+          <i class="icon-chevron-right sidebar-chevron text-[11px]"></i>
+        </button>
+        <ul class="sidebar-submenu">
+          <li><a href="chart-apex.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Apex Charts</span></a></li>
+          <li><a href="chart-js.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Chart Js</span></a></li>
+        </ul>
+      </li>
+
+      <li class="has-submenu">
+        <button type="button" class="sidebar-link w-full" data-submenu-toggle>
+          <i class="icon-shapes text-[16px]"></i>
+          <span class="sidebar-label">Icons</span>
+          <i class="icon-chevron-right sidebar-chevron text-[11px]"></i>
+        </button>
+        <ul class="sidebar-submenu">
+          <li><a href="icon-fontawesome.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Fontawesome Icons</span></a></li>
+          <li><a href="icon-lucide.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Lucide</span></a></li>
+          <li><a href="icon-phosphor.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Phosphor</span></a></li>
+        </ul>
+      </li>
+
+      <li class="sidebar-group-title">Account</li>
+
+      <li>
+        <a href="account-profile.html" class="sidebar-link">
+          <i class="icon-user-round text-[16px]"></i><span class="sidebar-label">Profile</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="profile-settings.html" class="sidebar-link">
+          <i class="icon-settings text-[16px]"></i><span class="sidebar-label">Settings</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="account-notifications.html" class="sidebar-link">
+          <i class="icon-bell text-[16px]"></i><span class="sidebar-label">Notifications</span>
+          <span class="sidebar-badge badge-danger sidebar-meta">5</span>
+        </a>
+      </li>
+
+      <li class="sidebar-group-title">Pages</li>
+
+      <li class="has-submenu">
+        <button type="button" class="sidebar-link w-full" data-submenu-toggle>
+          <i class="icon-log-in text-[16px]"></i>
+          <span class="sidebar-label">Authentication</span>
+          <i class="icon-chevron-right sidebar-chevron text-[11px]"></i>
+        </button>
+        <ul class="sidebar-submenu">
+          <li><a href="login.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Login</span></a></li>
+          <li><a href="register.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Register</span></a></li>
+          <li><a href="forgot-password.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Forgot Password</span></a></li>
+          <li><a href="reset-password.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Reset Password</span></a></li>
+          <li><a href="lock-screen.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Lock Screen</span></a></li>
+          <li><a href="verify-otp.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">Two-Factor Auth</span></a></li>
+        </ul>
+      </li>
+
+      <li class="has-submenu">
+        <button type="button" class="sidebar-link w-full" data-submenu-toggle>
+          <i class="icon-alert-triangle text-[16px]"></i>
+          <span class="sidebar-label">Error Pages</span>
+          <i class="icon-chevron-right sidebar-chevron text-[11px]"></i>
+        </button>
+        <ul class="sidebar-submenu">
+          <li><a href="error-404.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">404 Not Found</span></a></li>
+          <li><a href="error-500.html" class="sidebar-link !text-[12.5px]"><span class="sidebar-label">500 Server Error</span></a></li>
+        </ul>
+      </li>
+
+      <li class="sidebar-group-title">Support</li>
+
+      <li>
+        <a href="https://dreamscore.dreamstechnologies.com/documentation/index.html" target="_blank" class="sidebar-link">
+          <i class="icon-book-open text-[16px]"></i><span class="sidebar-label">Documentation</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="faq.html" class="sidebar-link">
+          <i class="icon-help-circle text-[16px]"></i><span class="sidebar-label">FAQ</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="https://dreamscore.dreamstechnologies.com/documentation/changelog.html" target="_blank" class="sidebar-link">
+          <i class="icon-life-buoy text-[16px]"></i><span class="sidebar-label">Changelog</span>
+        </a>
+      </li>
+
+    </ul>
+  </nav>
+
+  <!-- Storage / usage meter -->
+  <div class="workspace-text px-3 pb-2 shrink-0">
+    <div class="rounded-xl p-3 bg-[rgb(255_255_255_/_0.04)] border border-[rgb(255_255_255_/_0.06)]">
+      <div class="flex items-center justify-between">
+        <span class="flex items-center gap-1.5 text-[11px] font-semibold text-white"><i class="icon-database text-[12px] text-[var(--color-primary-400)]"></i>Storage</span>
+        <span class="text-[10.5px] font-semibold text-[var(--sidebar-text)]">68.4 / 100 GB</span>
+      </div>
+      <div class="h-1.5 rounded-full mt-2 overflow-hidden bg-[rgb(255_255_255_/_0.08)]">
+        <div class="h-full rounded-full w-[68%] bg-[linear-gradient(90deg,var(--color-primary-400),var(--color-accent-500))]"></div>
+      </div>
+      <a href="subscription.html" class="inline-flex items-center gap-1 text-[10.5px] font-semibold mt-2 text-[var(--color-primary-400)]">Upgrade plan<i class="icon-arrow-right text-[9px]"></i></a>
+    </div>
+  </div>
+
+  <!-- User profile / logout -->
+  <div class="p-3 border-t shrink-0 border-[var(--sidebar-border)]">
+    <div id="sidebarUserTrigger" class="w-full flex items-center gap-2.5 rounded-lg p-2 transition-colors bg-[rgb(255_255_255_/_0.04)]">
+      <a href="account-profile.html" class="flex items-center gap-2.5 min-w-0 flex-1">
+        <span class="relative shrink-0">
+          <img src="assets/avatar-12-Dpl-96rW.jpg" alt="User profile avatar" class="size-8 rounded-full object-cover border-[1.5px] border-[rgb(255_255_255_/_0.18)]">
+          <span class="absolute -bottom-0.5 -end-0.5 size-2.5 rounded-full bg-[var(--color-success-500)] border-2 border-[var(--sidebar-bg)]"></span>
+        </span>
+        <span class="workspace-text text-left min-w-0">
+          <span class="flex items-center gap-1.5">
+            <span class="block text-[12.5px] font-semibold text-white truncate">Amelia Hart</span>
+            <span class="inline-flex items-center px-1 py-px rounded text-[8.5px] font-bold uppercase tracking-wide shrink-0 bg-[color-mix(in_oklab,var(--color-accent-500)_30%,transparent)] text-[var(--color-accent-400,#FBBF24)]">Pro</span>
+          </span>
+          <span class="block text-[10.5px] truncate text-[var(--sidebar-text)]">Product Admin</span>
+        </span>
+      </a>
+      <a href="login.html" class="workspace-text header-icon-btn !text-white/60 hover:!text-white hover:!bg-white/10 !size-7 shrink-0" title="Sign out" aria-label="Sign out"><i class="icon-log-out text-[14px]"></i></a>
+    </div>
+  </div>
+
+</aside>
+<!-- Sidenav Menu End -->
+        <div class="app-main">
+
+            <!-- ================= HEADER ================= -->
+<header class="app-header">
+  <!-- Premium accent line -->
+  <div class="absolute inset-x-0 bottom-0 h-px pointer-events-none [background:linear-gradient(90deg,transparent,var(--color-primary-500)_20%,var(--color-accent-500)_50%,var(--color-primary-500)_80%,transparent)] opacity-[0.55]"></div>
+
+  <div class="flex items-center gap-3 px-4 lg:px-6 h-16">
+
+    <!-- Mobile sidebar toggle -->
+    <button type="button" id="mobileSidebarBtn" class="header-icon-btn lg:hidden" aria-label="Open menu">
+      <i class="icon-menu text-[18px]"></i>
+    </button>
+
+    <!-- Mobile logo (shown next to the sidebar toggle on small screens) -->
+    <a href="index.html" class="lg:hidden shrink-0" aria-label="Dreams Core">
+      <img src="data:image/svg+xml,%3csvg%20width='374'%20height='374'%20viewBox='0%200%20374%20374'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M187%2022L329.894%20104.5V269.5L187%20352L44.1058%20269.5V104.5L187%2022Z'%20fill='white'/%3e%3cpath%20d='M187%2063.3162L294.113%20125.158V248.842L187%20310.684L79.8868%20248.842V125.158L187%2063.3162Z'%20fill='%23141414'/%3e%3cpath%20d='M187%2099.3354L262.92%20143.168V230.832L187%20274.665L111.08%20230.832V143.168L187%2099.3354Z'%20fill='%2340BFA6'/%3e%3ccircle%20cx='187'%20cy='187'%20r='30.9872'%20fill='%2340916C'/%3e%3c/svg%3e" alt="Dreams Core logo" class="size-8 object-contain">
+    </a>
+
+    <!-- Global search -->
+    <button type="button" id="headerSearchBar" class="group hidden md:flex items-center gap-2.5 w-full max-w-[240px] xl:max-w-[280px] h-10 pe-3.5 ps-1.5 rounded-full transition-all hover:shadow-[var(--shadow-sm)] bg-[var(--surface-sunken)] border border-[var(--border-subtle)]">
+      <span class="grid place-items-center size-7 rounded-full shrink-0 transition-colors bg-[color-mix(in_oklab,var(--color-primary-500)_16%,transparent)] text-[var(--color-primary-600)]">
+        <i class="icon-search text-[13px]"></i>
+      </span>
+      <span class="text-[13px] flex-1 text-start truncate font-medium text-[var(--text-tertiary)]">Search orders, customers, products…</span>
+      <kbd class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md shrink-0 transition-colors group-hover:border-[var(--color-primary-400)] bg-[var(--surface-raised)] text-[var(--text-tertiary)] border border-[var(--border-default)]">⌘K</kbd>
+    </button>
+
+    <!-- Explore + Apps -->
+    <div class="hidden lg:flex items-center gap-0.5 h-10 px-1 rounded-full bg-[var(--surface-sunken)] border border-[var(--border-subtle)]">
+      <div class="hs-dropdown [--strategy:static] relative">
+        <button type="button" class="hs-dropdown-toggle flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12.5px] font-semibold transition-colors hover:bg-[var(--surface-sunken)]" aria-haspopup="menu" aria-expanded="false">
+          <i class="icon-layout-grid text-[13px]"></i>Explore<i class="icon-chevron-down text-[9px] opacity-70"></i>
+        </button>
+        <div class="hs-dropdown-menu hs-dropdown-open:opacity-100 opacity-0 hidden transition-[opacity,margin] duration fixed top-[72px] start-1/2 -translate-x-1/2 w-[94vw] max-w-[840px] surface-card !p-0 overflow-hidden z-50 shadow-[var(--shadow-xl)]" role="menu" aria-orientation="vertical">
+
+          <!-- Search header -->
+          <div class="flex items-center gap-3 px-5 py-4 border-b border-[var(--border-subtle)] [background:linear-gradient(180deg,var(--surface-sunken),transparent)]">
+            <span class="grid place-items-center size-9 rounded-xl shrink-0 bg-[var(--color-primary-600)] shadow-[0_6px_16px_-4px_color-mix(in_oklab,var(--color-primary-600)_55%,transparent)]"><i class="icon-layout-grid text-[16px] text-white"></i></span>
+            <div class="min-w-0 flex-1">
+              <p class="font-display font-bold text-[15px] leading-tight">Explore Dreamscore</p>
+              <p class="text-[11.5px] text-[var(--text-tertiary)]">42 workspaces &middot; jump to any app or module</p>
+            </div>
+          </div>
+
+          <!-- Recently visited -->
+          <div class="flex items-center gap-2 px-5 py-3 border-b overflow-x-auto scroll-thin border-[var(--border-subtle)]">
+            <span class="text-[10.5px] font-semibold uppercase tracking-wide shrink-0 text-[var(--text-tertiary)]">Recent</span>
+            <a href="orders.html" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11.5px] font-medium shrink-0 transition-colors hover:bg-[var(--surface-sunken)] border border-[var(--border-subtle)]"><i class="icon-shopping-bag text-[11px] text-[var(--color-info-600)]"></i>Orders</a>
+            <a href="products-list.html" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11.5px] font-medium shrink-0 transition-colors hover:bg-[var(--surface-sunken)] border border-[var(--border-subtle)]"><i class="icon-package text-[11px] text-[var(--color-accent-600)]"></i>Products</a>
+            <a href="index.html" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11.5px] font-medium shrink-0 transition-colors hover:bg-[var(--surface-sunken)] border border-[var(--border-subtle)]"><i class="icon-store text-[11px] text-[var(--color-primary-600)]"></i>Ecommerce</a>
+            <a href="#" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11.5px] font-medium shrink-0 transition-colors hover:bg-[var(--surface-sunken)] border border-[var(--border-subtle)]"><i class="icon-contact text-[11px] text-[var(--color-success-600)]"></i>CRM</a>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-[1fr_1fr_1fr_200px]">
+
+            <div class="p-5 lg:border-e border-[var(--border-subtle)]">
+              <p class="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wide mb-3 text-[var(--text-tertiary)]"><i class="icon-layout-dashboard text-[11px]"></i>Dashboards</p>
+              <ul class="space-y-0.5">
+                <li><a href="index.html" class="group flex items-center gap-2.5 px-2 py-2 -mx-2 rounded-lg text-[13px] font-medium transition-colors hover:bg-[var(--surface-sunken)]"><span class="icon-chip is-primary size-8 shrink-0"><i class="icon-store text-[13px]"></i></span><span class="flex-1">Ecommerce</span><i class="icon-arrow-up-right text-[11px] opacity-0 -translate-x-1 transition-all group-hover:opacity-60 group-hover:translate-x-0 text-[var(--text-tertiary)]"></i></a></li>
+                <li><a href="#" class="group flex items-center gap-2.5 px-2 py-2 -mx-2 rounded-lg text-[13px] font-medium transition-colors hover:bg-[var(--surface-sunken)]"><span class="icon-chip is-accent size-8 shrink-0"><i class="icon-handshake text-[13px]"></i></span><span class="flex-1">Sales</span><i class="icon-arrow-up-right text-[11px] opacity-0 -translate-x-1 transition-all group-hover:opacity-60 group-hover:translate-x-0 text-[var(--text-tertiary)]"></i></a></li>
+                <li><a href="#" class="group flex items-center gap-2.5 px-2 py-2 -mx-2 rounded-lg text-[13px] font-medium transition-colors hover:bg-[var(--surface-sunken)]"><span class="icon-chip is-neutral size-8 shrink-0"><i class="icon-warehouse text-[13px]"></i></span><span class="flex-1">Warehouse</span><i class="icon-arrow-up-right text-[11px] opacity-0 -translate-x-1 transition-all group-hover:opacity-60 group-hover:translate-x-0 text-[var(--text-tertiary)]"></i></a></li>
+                <li><a href="#" class="group flex items-center gap-2.5 px-2 py-2 -mx-2 rounded-lg text-[13px] font-medium transition-colors hover:bg-[var(--surface-sunken)]"><span class="icon-chip is-info size-8 shrink-0"><i class="icon-contact text-[13px]"></i></span><span class="flex-1">CRM</span><i class="icon-arrow-up-right text-[11px] opacity-0 -translate-x-1 transition-all group-hover:opacity-60 group-hover:translate-x-0 text-[var(--text-tertiary)]"></i></a></li>
+                <li><a href="#" class="group flex items-center gap-2.5 px-2 py-2 -mx-2 rounded-lg text-[13px] font-medium transition-colors hover:bg-[var(--surface-sunken)]"><span class="icon-chip is-success size-8 shrink-0"><i class="icon-sparkle text-[13px]"></i></span><span class="flex-1">AI Analytics</span><i class="icon-arrow-up-right text-[11px] opacity-0 -translate-x-1 transition-all group-hover:opacity-60 group-hover:translate-x-0 text-[var(--text-tertiary)]"></i></a></li>
+              </ul>
+            </div>
+
+            <div class="p-5 lg:border-e border-[var(--border-subtle)]">
+              <p class="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wide mb-3 text-[var(--text-tertiary)]"><i class="icon-grip text-[11px]"></i>Applications</p>
+              <ul class="space-y-0.5">
+                <li><a href="calendar.html" class="group flex items-center gap-2.5 px-2 py-2 -mx-2 rounded-lg text-[13px] font-medium transition-colors hover:bg-[var(--surface-sunken)]"><span class="icon-chip is-primary size-8 shrink-0"><i class="icon-calendar-days text-[13px]"></i></span><span class="flex-1">Calendar</span><i class="icon-arrow-up-right text-[11px] opacity-0 -translate-x-1 transition-all group-hover:opacity-60 group-hover:translate-x-0 text-[var(--text-tertiary)]"></i></a></li>
+                <li><a href="chat.html" class="group flex items-center gap-2.5 px-2 py-2 -mx-2 rounded-lg text-[13px] font-medium transition-colors hover:bg-[var(--surface-sunken)]"><span class="icon-chip is-info size-8 shrink-0"><i class="icon-message-circle text-[13px]"></i></span><span class="flex-1">Chat</span><i class="icon-arrow-up-right text-[11px] opacity-0 -translate-x-1 transition-all group-hover:opacity-60 group-hover:translate-x-0 text-[var(--text-tertiary)]"></i></a></li>
+                <li><a href="email.html" class="group flex items-center gap-2.5 px-2 py-2 -mx-2 rounded-lg text-[13px] font-medium transition-colors hover:bg-[var(--surface-sunken)]"><span class="icon-chip is-warning size-8 shrink-0"><i class="icon-mail text-[13px]"></i></span><span class="flex-1">Email</span><i class="icon-arrow-up-right text-[11px] opacity-0 -translate-x-1 transition-all group-hover:opacity-60 group-hover:translate-x-0 text-[var(--text-tertiary)]"></i></a></li>
+                <li><a href="file-manager.html" class="group flex items-center gap-2.5 px-2 py-2 -mx-2 rounded-lg text-[13px] font-medium transition-colors hover:bg-[var(--surface-sunken)]"><span class="icon-chip is-neutral size-8 shrink-0"><i class="icon-folder text-[13px]"></i></span><span class="flex-1">File Manager</span><i class="icon-arrow-up-right text-[11px] opacity-0 -translate-x-1 transition-all group-hover:opacity-60 group-hover:translate-x-0 text-[var(--text-tertiary)]"></i></a></li>
+                <li><a href="#" class="group flex items-center gap-2.5 px-2 py-2 -mx-2 rounded-lg text-[13px] font-medium transition-colors hover:bg-[var(--surface-sunken)]"><span class="icon-chip is-accent size-8 shrink-0"><i class="icon-kanban text-[13px]"></i></span><span class="flex-1">Kanban</span><i class="icon-arrow-up-right text-[11px] opacity-0 -translate-x-1 transition-all group-hover:opacity-60 group-hover:translate-x-0 text-[var(--text-tertiary)]"></i></a></li>
+              </ul>
+            </div>
+
+            <div class="p-5 lg:border-e border-[var(--border-subtle)]">
+              <p class="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wide mb-3 text-[var(--text-tertiary)]"><i class="icon-briefcase-business text-[11px]"></i>Management</p>
+              <ul class="space-y-0.5">
+                <li><a href="#" class="group flex items-center gap-2.5 px-2 py-2 -mx-2 rounded-lg text-[13px] font-medium transition-colors hover:bg-[var(--surface-sunken)]"><span class="icon-chip is-primary size-8 shrink-0"><i class="icon-users text-[13px]"></i></span><span class="flex-1">Customers</span><i class="icon-arrow-up-right text-[11px] opacity-0 -translate-x-1 transition-all group-hover:opacity-60 group-hover:translate-x-0 text-[var(--text-tertiary)]"></i></a></li>
+                <li><a href="products-list.html" class="group flex items-center gap-2.5 px-2 py-2 -mx-2 rounded-lg text-[13px] font-medium transition-colors hover:bg-[var(--surface-sunken)]"><span class="icon-chip is-accent size-8 shrink-0"><i class="icon-package text-[13px]"></i></span><span class="flex-1">Products</span><i class="icon-arrow-up-right text-[11px] opacity-0 -translate-x-1 transition-all group-hover:opacity-60 group-hover:translate-x-0 text-[var(--text-tertiary)]"></i></a></li>
+                <li><a href="orders.html" class="group flex items-center gap-2.5 px-2 py-2 -mx-2 rounded-lg text-[13px] font-medium transition-colors hover:bg-[var(--surface-sunken)]"><span class="icon-chip is-info size-8 shrink-0"><i class="icon-shopping-bag text-[13px]"></i></span><span class="flex-1">Orders</span><i class="icon-arrow-up-right text-[11px] opacity-0 -translate-x-1 transition-all group-hover:opacity-60 group-hover:translate-x-0 text-[var(--text-tertiary)]"></i></a></li>
+                <li><a href="invoices-list.html" class="group flex items-center gap-2.5 px-2 py-2 -mx-2 rounded-lg text-[13px] font-medium transition-colors hover:bg-[var(--surface-sunken)]"><span class="icon-chip is-success size-8 shrink-0"><i class="icon-receipt text-[13px]"></i></span><span class="flex-1">Invoices</span><i class="icon-arrow-up-right text-[11px] opacity-0 -translate-x-1 transition-all group-hover:opacity-60 group-hover:translate-x-0 text-[var(--text-tertiary)]"></i></a></li>
+                <li><a href="#" class="group flex items-center gap-2.5 px-2 py-2 -mx-2 rounded-lg text-[13px] font-medium transition-colors hover:bg-[var(--surface-sunken)]"><span class="icon-chip is-neutral size-8 shrink-0"><i class="icon-credit-card text-[13px]"></i></span><span class="flex-1">Payments</span><i class="icon-arrow-up-right text-[11px] opacity-0 -translate-x-1 transition-all group-hover:opacity-60 group-hover:translate-x-0 text-[var(--text-tertiary)]"></i></a></li>
+              </ul>
+            </div>
+
+            <div class="p-4 flex flex-col">
+              <div class="rounded-2xl p-4 text-white relative overflow-hidden flex flex-col items-start flex-1 [background:linear-gradient(155deg,var(--color-primary-700),var(--color-primary-950))]">
+                <span class="absolute -top-8 -end-8 size-24 rounded-full bg-[rgb(255_255_255_/_0.08)] blur-[2px]"></span>
+                <span class="absolute -bottom-10 -start-6 size-20 rounded-full bg-[var(--color-accent-500)] opacity-[0.18] blur-[6px]"></span>
+                <span class="grid place-items-center size-9 rounded-xl mb-3 relative bg-[rgb(255_255_255_/_0.16)]"><i class="icon-sparkle text-[16px]"></i></span>
+                <p class="text-[13px] font-semibold leading-snug relative">Explore AI Insights</p>
+                <p class="text-[11.5px] mt-1.5 relative text-[rgb(255_255_255_/_0.75)]">Smart, real-time recommendations tailored to your business.</p>
+                <a href="#" class="inline-flex items-center justify-center gap-1.5 w-full text-[11.5px] font-semibold mt-4 py-2 rounded-lg relative transition-colors hover:bg-white/90 bg-[#fff] text-[var(--color-primary-800)]">Try it now <i class="icon-arrow-up-right text-[10px]"></i></a>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="flex items-center justify-between px-5 py-3 border-t border-[var(--border-subtle)] bg-[var(--surface-sunken)]">
+            <p class="text-[11px] text-[var(--text-tertiary)]"><span class="font-semibold text-[var(--text-primary)]">42</span> workspaces available</p>
+            <a href="#" class="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[var(--color-primary-600)]">View full directory <i class="icon-arrow-right text-[10px]"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hs-dropdown [--placement:bottom-start] relative">
+        <button type="button" class="hs-dropdown-toggle flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12.5px] font-semibold transition-colors hover:bg-[var(--surface-sunken)]" aria-haspopup="menu" aria-expanded="false">
+          <i class="icon-grip text-[13px]"></i>Apps<i class="icon-chevron-down text-[9px] opacity-70"></i>
+        </button>
+        <div class="hs-dropdown-menu hs-dropdown-open:opacity-100 opacity-0 hidden transition-[opacity,margin] duration mt-3 w-[340px] surface-card !p-0 overflow-hidden z-50" role="menu" aria-orientation="vertical">
+          <div class="flex items-center justify-between px-4 py-3.5 border-b border-[var(--border-subtle)]">
+            <div>
+              <p class="font-display font-bold text-[14px]">Apps</p>
+              <p class="text-[11px] mt-0.5 text-[var(--text-tertiary)]">Jump to a workspace app</p>
+            </div>
+            <a href="profile-settings.html" class="header-icon-btn" aria-label="App settings"><i class="icon-settings text-[15px]"></i></a>
+          </div>
+          <div class="grid grid-cols-3 gap-2 p-4">
+            <a href="calendar.html" class="flex flex-col items-center gap-1.5 p-2 rounded-lg text-center hover:bg-[var(--surface-sunken)]">
+              <span class="grid place-items-center size-11 rounded-xl badge-solid-primary"><i class="icon-calendar-days text-[18px]"></i></span>
+              <span class="text-[11.5px] font-medium">Calendar</span>
+            </a>
+            <a href="email.html" class="flex flex-col items-center gap-1.5 p-2 rounded-lg text-center hover:bg-[var(--surface-sunken)]">
+              <span class="grid place-items-center size-11 rounded-xl badge-solid-success"><i class="icon-mail text-[18px]"></i></span>
+              <span class="text-[11.5px] font-medium">Email</span>
+            </a>
+            <a href="chat.html" class="flex flex-col items-center gap-1.5 p-2 rounded-lg text-center hover:bg-[var(--surface-sunken)]">
+              <span class="grid place-items-center size-11 rounded-xl badge-solid-info"><i class="icon-message-circle text-[18px]"></i></span>
+              <span class="text-[11.5px] font-medium">Chat</span>
+            </a>
+            <a href="todo.html" class="flex flex-col items-center gap-1.5 p-2 rounded-lg text-center hover:bg-[var(--surface-sunken)]">
+              <span class="grid place-items-center size-11 rounded-xl badge-solid-accent"><i class="icon-list-todo text-[18px]"></i></span>
+              <span class="text-[11.5px] font-medium">To Do</span>
+            </a>
+            <a href="file-manager.html" class="flex flex-col items-center gap-1.5 p-2 rounded-lg text-center hover:bg-[var(--surface-sunken)]">
+              <span class="grid place-items-center size-11 rounded-xl badge-solid-danger"><i class="icon-folder text-[18px]"></i></span>
+              <span class="text-[11.5px] font-medium">Files</span>
+            </a>
+            <a href="notes.html" class="flex flex-col items-center gap-1.5 p-2 rounded-lg text-center hover:bg-[var(--surface-sunken)]">
+              <span class="grid place-items-center size-11 rounded-xl badge-solid-neutral"><i class="icon-notebook-text text-[18px]"></i></span>
+              <span class="text-[11.5px] font-medium">Notes</span>
+            </a>
+            <a href="voice-call.html" class="flex flex-col items-center gap-1.5 p-2 rounded-lg text-center hover:bg-[var(--surface-sunken)]">
+              <span class="grid place-items-center size-11 rounded-xl badge-solid-accent"><i class="icon-phone text-[18px]"></i></span>
+              <span class="text-[11.5px] font-medium">Call</span>
+            </a>
+            <a href="invoices-list.html" class="flex flex-col items-center gap-1.5 p-2 rounded-lg text-center hover:bg-[var(--surface-sunken)]">
+              <span class="grid place-items-center size-11 rounded-xl badge-solid-success"><i class="icon-receipt text-[18px]"></i></span>
+              <span class="text-[11.5px] font-medium">Invoices</span>
+            </a>
+            <a href="customer-support-tickets.html" class="flex flex-col items-center gap-1.5 p-2 rounded-lg text-center hover:bg-[var(--surface-sunken)]">
+              <span class="grid place-items-center size-11 rounded-xl badge-solid-danger"><i class="icon-ticket text-[18px]"></i></span>
+              <span class="text-[11.5px] font-medium">Tickets</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ms-auto flex items-center gap-2.5 lg:gap-3">
+
+      <!-- Quick actions (desktop) -->
+      <div class="hs-dropdown [--placement:bottom-end] relative hidden sm:block">
+        <button type="button" class="hs-dropdown-toggle inline-flex items-center gap-2 h-10 ps-3.5 pe-3 rounded-full text-[12.5px] font-semibold text-white transition-all hover:shadow-[0_10px_20px_-8px_var(--color-primary-600)] hover:-translate-y-px bg-[var(--color-primary-600)] shadow-[0_6px_14px_-6px_color-mix(in_oklab,var(--color-primary-600)_60%,transparent)]" aria-haspopup="menu" aria-expanded="false">
+          <i class="icon-plus text-[13px]"></i>
+          <span>Quick Create</span>
+          <i class="icon-chevron-down text-[9px] opacity-80"></i>
+        </button>
+        <div class="hs-dropdown-menu hs-dropdown-open:opacity-100 opacity-0 hidden transition-[opacity,margin] duration mt-2 w-56 surface-card p-1.5 z-50" role="menu" aria-orientation="vertical">
+          <a href="invoice-add.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium hover:bg-[var(--surface-sunken)]"><i class="icon-receipt text-[15px] text-[var(--color-primary-600)]"></i>New Invoice</a>
+          <a href="customer-add.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium hover:bg-[var(--surface-sunken)]"><i class="icon-user-plus text-[15px] text-[var(--color-primary-600)]"></i>Add Customer</a>
+          <a href="product-add.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium hover:bg-[var(--surface-sunken)]"><i class="icon-package text-[15px] text-[var(--color-primary-600)]"></i>New Product</a>
+          <a href="task-add.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium hover:bg-[var(--surface-sunken)]"><i class="icon-kanban text-[15px] text-[var(--color-primary-600)]"></i>New Task</a>
+        </div>
+      </div>
+
+      <!-- Quick actions (mobile) -->
+      <div class="hs-dropdown [--placement:bottom-end] relative sm:hidden">
+        <button type="button" class="hs-dropdown-toggle header-icon-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Quick create">
+          <i class="icon-plus text-[17px]"></i>
+        </button>
+        <div class="hs-dropdown-menu hs-dropdown-open:opacity-100 opacity-0 hidden transition-[opacity,margin] duration mt-2 w-56 surface-card p-1.5 z-50" role="menu" aria-orientation="vertical">
+          <a href="invoice-add.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium hover:bg-[var(--surface-sunken)]"><i class="icon-receipt text-[15px] text-[var(--color-primary-600)]"></i>New Invoice</a>
+          <a href="customer-add.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium hover:bg-[var(--surface-sunken)]"><i class="icon-user-plus text-[15px] text-[var(--color-primary-600)]"></i>Add Customer</a>
+          <a href="product-add.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium hover:bg-[var(--surface-sunken)]"><i class="icon-package text-[15px] text-[var(--color-primary-600)]"></i>New Product</a>
+          <a href="task-add.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium hover:bg-[var(--surface-sunken)]"><i class="icon-kanban text-[15px] text-[var(--color-primary-600)]"></i>New Task</a>
+        </div>
+      </div>
+
+      <!-- Theme switcher (always visible, incl. mobile) -->
+      <div class="hs-dropdown [--placement:bottom-end] [--auto-close:inside] relative">
+        <button type="button" class="hs-dropdown-toggle grid place-items-center size-7 rounded-full transition-transform hover:scale-105 bg-[color-mix(in_oklab,var(--color-warning-500)_16%,transparent)] text-[var(--color-warning-600)]" aria-haspopup="menu" aria-expanded="false" aria-label="Theme">
+          <i class="icon-sun-medium text-[13.5px]" id="themeIcon"></i>
+        </button>
+        <div class="hs-dropdown-menu hs-dropdown-open:opacity-100 opacity-0 hidden transition-[opacity,margin] duration mt-2 w-44 surface-card p-1.5 z-50" role="menu" aria-orientation="vertical">
+          <button type="button" data-theme-set="light" class="theme-option w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium hover:bg-[var(--surface-sunken)]"><i class="icon-sun-medium text-[15px]"></i>Light<i class="icon-check text-[12px] ms-auto opacity-0"></i></button>
+          <button type="button" data-theme-set="dark" class="theme-option w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium hover:bg-[var(--surface-sunken)]"><i class="icon-moon text-[15px]"></i>Dark<i class="icon-check text-[12px] ms-auto opacity-0"></i></button>
+          <button type="button" data-theme-set="system" class="theme-option w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium hover:bg-[var(--surface-sunken)]"><i class="icon-monitor text-[15px]"></i>System<i class="icon-check text-[12px] ms-auto opacity-0"></i></button>
+        </div>
+      </div>
+
+      <!-- Soft elevated toolbar: each icon in its own tinted chip -->
+      <div class="hidden sm:flex items-center gap-1 h-10 px-1.5 rounded-full bg-[var(--surface-raised)] border border-[var(--border-subtle)] shadow-[var(--shadow-sm)]">
+
+        <!-- Language selector -->
+        <div class="hs-dropdown [--placement:bottom-end] relative">
+          <button type="button" class="hs-dropdown-toggle grid place-items-center size-7 rounded-full transition-transform hover:scale-105 bg-[color-mix(in_oklab,var(--color-info-500)_14%,transparent)] text-[var(--color-info-600)]" aria-haspopup="menu" aria-expanded="false" aria-label="Language">
+            <i class="icon-languages text-[13.5px]"></i>
+          </button>
+          <div class="hs-dropdown-menu hs-dropdown-open:opacity-100 opacity-0 hidden transition-[opacity,margin] duration mt-2 w-44 surface-card p-1.5 z-50" role="menu" aria-orientation="vertical">
+            <button type="button" data-lang-set="en" class="lang-option w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium hover:bg-[var(--surface-sunken)]"><span>🇺🇸</span>English<i class="icon-check text-[12px] ms-auto opacity-0"></i></button>
+            <button type="button" data-lang-set="fr" class="lang-option w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium hover:bg-[var(--surface-sunken)]"><span>🇫🇷</span>Français<i class="icon-check text-[12px] ms-auto opacity-0"></i></button>
+            <button type="button" data-lang-set="de" class="lang-option w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium hover:bg-[var(--surface-sunken)]"><span>🇩🇪</span>Deutsch<i class="icon-check text-[12px] ms-auto opacity-0"></i></button>
+            <button type="button" data-lang-set="ar" class="lang-option w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium hover:bg-[var(--surface-sunken)]"><span>🇸🇦</span>العربية<i class="icon-check text-[12px] ms-auto opacity-0"></i></button>
+          </div>
+        </div>
+
+        <!-- Fullscreen -->
+        <button type="button" class="grid place-items-center size-7 rounded-full transition-transform hover:scale-105 bg-[color-mix(in_oklab,var(--text-tertiary)_14%,transparent)] text-[var(--text-secondary)]" id="fullscreenBtn" aria-label="Toggle fullscreen">
+          <i class="icon-maximize text-[13.5px]" id="fullscreenIcon"></i>
+        </button>
+
+        <!-- Messages (opens chat offcanvas) -->
+        <button type="button" class="relative grid place-items-center size-7 rounded-full transition-transform hover:scale-105 bg-[color-mix(in_oklab,var(--color-accent-500)_16%,transparent)] text-[var(--color-accent-600)]" id="messagesOffcanvasBtn" aria-haspopup="true" aria-expanded="false" aria-label="Messages">
+          <i class="icon-messages-square text-[13.5px]"></i>
+          <span class="absolute top-0.5 end-0.5 size-1.5 rounded-full bg-[var(--color-accent-500)] border-[1.5px] border-[var(--surface-raised)]"></span>
+        </button>
+
+        <!-- Notifications -->
+        <div class="hs-dropdown [--placement:bottom-end] relative">
+          <button type="button" class="hs-dropdown-toggle relative grid place-items-center size-7 rounded-full transition-transform hover:scale-105 bg-[color-mix(in_oklab,var(--color-danger-500)_14%,transparent)] text-[var(--color-danger-600)]" aria-haspopup="menu" aria-expanded="false" aria-label="Notifications">
+            <i class="icon-bell text-[13.5px]"></i>
+          </button>
+          <div class="hs-dropdown-menu hs-dropdown-open:opacity-100 opacity-0 hidden transition-[opacity,margin] duration mt-2 w-96 surface-card !p-0 overflow-hidden z-50 shadow-[var(--shadow-xl)]" role="menu" aria-orientation="vertical">
+
+            <!-- Header -->
+            <div class="relative px-4 pt-4 pb-3.5 overflow-hidden [background:linear-gradient(155deg,var(--color-primary-700),var(--color-primary-950)_75%)]">
+              <span class="absolute -top-8 -end-6 size-20 rounded-full pointer-events-none bg-[rgb(255_255_255_/_0.08)] blur-[2px]"></span>
+              <div class="relative flex items-center justify-between">
+                <span class="flex items-center gap-2">
+                  <span class="font-display font-bold text-[14.5px] text-white">Notifications</span>
+                  <span class="inline-flex items-center justify-center min-w-[19px] h-[19px] px-1 rounded-full text-[10px] font-bold bg-[rgb(255_255_255_/_0.2)] text-[#fff]">4 new</span>
+                </span>
+                <button type="button" class="grid place-items-center size-7 rounded-full transition-colors hover:bg-[rgb(255_255_255_/_0.14)] text-[rgb(255_255_255_/_0.8)]" aria-label="Notification settings"><i class="icon-settings text-[13px]"></i></button>
+              </div>
+              <!-- Filter tabs -->
+              <div class="relative flex items-center gap-1.5 mt-3.5">
+                <button type="button" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#fff] text-[var(--color-primary-800)]">All</button>
+                <button type="button" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[rgb(255_255_255_/_0.14)] text-[rgb(255_255_255_/_0.85)]">Unread</button>
+                <button type="button" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[rgb(255_255_255_/_0.14)] text-[rgb(255_255_255_/_0.85)]">Mentions</button>
+                <button type="button" class="ms-auto text-[11px] font-semibold text-[rgb(255_255_255_/_0.85)]">Mark all read</button>
+              </div>
+            </div>
+
+            <div class="max-h-96 overflow-y-auto scroll-thin">
+              <p class="px-4 pt-3 pb-1.5 text-[10.5px] font-semibold uppercase tracking-wide text-[var(--text-tertiary)]">Today</p>
+              <a href="#" class="relative flex items-start gap-3 px-4 py-3 hover:bg-[var(--surface-sunken)] transition-colors">
+                <span class="absolute start-1.5 top-5 size-1.5 rounded-full bg-[var(--color-primary-500)]"></span>
+                <span class="grid place-items-center size-9 rounded-xl shrink-0 badge-solid-success"><i class="icon-check text-[15px]"></i></span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-start justify-between gap-2">
+                    <span class="text-[12.5px] font-semibold leading-snug">Payment received</span>
+                    <span class="text-[10.5px] shrink-0 text-[var(--text-tertiary)]">5m</span>
+                  </span>
+                  <span class="block text-[12px] mt-0.5 text-[var(--text-secondary)]">$2,480 from <strong>Nova Retail</strong> was credited to your account.</span>
+                  <span class="inline-flex items-center gap-1 mt-1.5 px-1.5 py-0.5 rounded text-[9.5px] font-semibold bg-[color-mix(in_oklab,var(--color-success-500)_14%,transparent)] text-[var(--color-success-600)]">Finance</span>
+                </span>
+              </a>
+              <a href="#" class="relative flex items-start gap-3 px-4 py-3 hover:bg-[var(--surface-sunken)] transition-colors">
+                <span class="absolute start-1.5 top-5 size-1.5 rounded-full bg-[var(--color-primary-500)]"></span>
+                <span class="grid place-items-center size-9 rounded-xl shrink-0 badge-solid-warning"><i class="icon-alert-triangle text-[15px]"></i></span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-start justify-between gap-2">
+                    <span class="text-[12.5px] font-semibold leading-snug">Low stock alert</span>
+                    <span class="text-[10.5px] shrink-0 text-[var(--text-tertiary)]">42m</span>
+                  </span>
+                  <span class="block text-[12px] mt-0.5 text-[var(--text-secondary)]">Inventory for <strong>SKU-2291</strong> has dropped below the reorder threshold.</span>
+                  <span class="inline-flex items-center gap-1 mt-1.5 px-1.5 py-0.5 rounded text-[9.5px] font-semibold bg-[color-mix(in_oklab,var(--color-warning-500)_16%,transparent)] text-[var(--color-warning-600)]">Inventory</span>
+                </span>
+              </a>
+
+              <p class="px-4 pt-3 pb-1.5 text-[10.5px] font-semibold uppercase tracking-wide text-[var(--text-tertiary)]">Earlier</p>
+              <a href="#" class="flex items-start gap-3 px-4 py-3 hover:bg-[var(--surface-sunken)] transition-colors">
+                <img src="assets/avatar-16-OUv867cs.jpg" alt="Sofia Reyes avatar" class="size-9 rounded-xl object-cover shrink-0">
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-start justify-between gap-2">
+                    <span class="text-[12.5px] font-semibold leading-snug">New team member</span>
+                    <span class="text-[10.5px] shrink-0 text-[var(--text-tertiary)]">3h</span>
+                  </span>
+                  <span class="block text-[12px] mt-0.5 text-[var(--text-secondary)]"><strong>Sofia Reyes</strong> joined the Design team.</span>
+                  <span class="inline-flex items-center gap-1 mt-1.5 px-1.5 py-0.5 rounded text-[9.5px] font-semibold bg-[color-mix(in_oklab,var(--color-primary-500)_14%,transparent)] text-[var(--color-primary-600)]">Team</span>
+                </span>
+              </a>
+              <a href="#" class="flex items-start gap-3 px-4 py-3 hover:bg-[var(--surface-sunken)] transition-colors">
+                <span class="grid place-items-center size-9 rounded-xl shrink-0 badge-solid-accent"><i class="icon-sparkle text-[15px]"></i></span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-start justify-between gap-2">
+                    <span class="text-[12.5px] font-semibold leading-snug">Weekly AI insight ready</span>
+                    <span class="text-[10.5px] shrink-0 text-[var(--text-tertiary)]">Yesterday</span>
+                  </span>
+                  <span class="block text-[12px] mt-0.5 text-[var(--text-secondary)]">Your personalized performance report has new recommendations.</span>
+                  <span class="inline-flex items-center gap-1 mt-1.5 px-1.5 py-0.5 rounded text-[9.5px] font-semibold bg-[color-mix(in_oklab,var(--color-accent-500)_16%,transparent)] text-[var(--color-accent-600)]">AI Insights</span>
+                </span>
+              </a>
+            </div>
+
+            <a href="account-notifications.html" class="flex items-center justify-center gap-1.5 py-2.5 text-[12px] font-semibold border-t border-[var(--border-subtle)] text-[var(--color-primary-600)]">View all notifications<i class="icon-arrow-right text-[11px]"></i></a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- User profile -->
+      <div class="hs-dropdown [--placement:bottom-end] relative">
+        <button type="button" class="hs-dropdown-toggle flex items-center gap-2 h-10 ps-1 pe-2.5 rounded-full transition-colors hover:bg-[var(--surface-sunken)] border border-[var(--border-subtle)]" aria-haspopup="menu" aria-expanded="false">
+          <span class="relative shrink-0 rounded-full p-[2px] max-[991px]:p-0 [background:conic-gradient(from_180deg,var(--color-primary-500),var(--color-accent-500),var(--color-primary-500))] max-[991px]:[background:none]">
+            <img src="assets/avatar-12-Dpl-96rW.jpg" alt="User profile avatar" class="size-7 rounded-full object-cover block border-[2px] border-[var(--surface-base)] max-[991px]:border-0">
+          </span>
+          <span class="hidden lg:flex flex-col items-start leading-none">
+            <span class="text-[12px] font-semibold">Amelia</span>
+            <span class="text-[10px] text-[var(--text-tertiary)]">Admin</span>
+          </span>
+          <i class="hidden lg:block icon-chevron-down text-[10px] text-[var(--text-tertiary)]"></i>
+        </button>
+        <div class="hs-dropdown-menu hs-dropdown-open:opacity-100 opacity-0 hidden transition-[opacity,margin] duration mt-2 w-72 surface-card !p-0 overflow-hidden z-50" role="menu" aria-orientation="vertical">
+
+          <!-- Profile header card -->
+          <div class="relative px-4 pt-4 pb-3.5 overflow-hidden [background:linear-gradient(155deg,var(--color-primary-700),var(--color-primary-950)_75%)]">
+            <span class="absolute -top-8 -end-8 size-24 rounded-full pointer-events-none bg-[rgb(255_255_255_/_0.08)] blur-[2px]"></span>
+            <span class="absolute -bottom-10 -start-6 size-20 rounded-full pointer-events-none bg-[var(--color-accent-500)] opacity-[0.18] blur-[6px]"></span>
+            <div class="relative flex items-center gap-3">
+              <span class="relative shrink-0">
+                <img src="assets/avatar-12-Dpl-96rW.jpg" alt="Amelia Hart profile avatar" class="size-11 rounded-full object-cover border-[2px] border-[rgb(255_255_255_/_0.25)]">
+                <span class="absolute bottom-0 end-0 size-2.5 rounded-full bg-[var(--color-success-500)] border-[2px] border-[var(--color-primary-800)]"></span>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="flex items-center gap-1.5">
+                  <span class="block text-[14px] font-display font-bold text-white truncate">Amelia Hart</span>
+                  <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wide shrink-0 bg-[rgb(255_255_255_/_0.18)] text-[#fff]"><i class="icon-crown text-[9px]"></i>Pro</span>
+                </span>
+                <span class="block text-[11.5px] truncate text-[rgb(255_255_255_/_0.72)]">amelia@dreamsadmin.com</span>
+              </span>
+            </div>
+
+            <!-- Mini stat row -->
+            <div class="relative grid grid-cols-3 gap-2 mt-3.5">
+              <div class="rounded-lg py-1.5 text-center bg-[rgb(255_255_255_/_0.08)]">
+                <p class="font-display font-bold text-[13px] text-white leading-none">12</p>
+                <p class="text-[9.5px] mt-1 text-[rgb(255_255_255_/_0.65)]">Tasks Today</p>
+              </div>
+              <div class="rounded-lg py-1.5 text-center bg-[rgb(255_255_255_/_0.08)]">
+                <p class="font-display font-bold text-[13px] text-white leading-none">4</p>
+                <p class="text-[9.5px] mt-1 text-[rgb(255_255_255_/_0.65)]">Messages</p>
+              </div>
+              <div class="rounded-lg py-1.5 text-center bg-[rgb(255_255_255_/_0.08)]">
+                <p class="font-display font-bold text-[13px] text-white leading-none">98%</p>
+                <p class="text-[9.5px] mt-1 text-[rgb(255_255_255_/_0.65)]">Uptime</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-1.5">
+            <a href="account-profile.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium hover:bg-[var(--surface-sunken)]"><span class="grid place-items-center size-7 rounded-lg shrink-0 bg-[color-mix(in_oklab,var(--color-primary-500)_14%,transparent)] text-[var(--color-primary-600)]"><i class="icon-user-round text-[13.5px]"></i></span>My Profile</a>
+            <a href="profile-settings.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium hover:bg-[var(--surface-sunken)]"><span class="grid place-items-center size-7 rounded-lg shrink-0 bg-[color-mix(in_oklab,var(--text-tertiary)_14%,transparent)] text-[var(--text-secondary)]"><i class="icon-settings text-[13.5px]"></i></span>Account Settings</a>
+            <a href="user-security.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium hover:bg-[var(--surface-sunken)]"><span class="grid place-items-center size-7 rounded-lg shrink-0 bg-[color-mix(in_oklab,var(--color-success-500)_14%,transparent)] text-[var(--color-success-600)]"><i class="icon-shield-check text-[13.5px]"></i></span>Security &amp; Privacy</a>
+            <a href="faq.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium hover:bg-[var(--surface-sunken)]"><span class="grid place-items-center size-7 rounded-lg shrink-0 bg-[color-mix(in_oklab,var(--color-info-500)_14%,transparent)] text-[var(--color-info-600)]"><i class="icon-life-buoy text-[13.5px]"></i></span>Help Center</a>
+          </div>
+
+          <div class="mx-3 h-px bg-[var(--border-subtle)]"></div>
+
+          <div class="p-1.5">
+            <a href="login.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium hover:bg-[var(--surface-sunken)] text-[var(--color-danger-600)]"><span class="grid place-items-center size-7 rounded-lg shrink-0 bg-[color-mix(in_oklab,var(--color-danger-500)_12%,transparent)]"><i class="icon-log-out text-[13.5px]"></i></span>Sign Out</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<!-- ================= CHAT OFFCANVAS ================= -->
+<div id="chatOffcanvasBackdrop" class="hidden fixed inset-0 z-[60] bg-[rgb(10_12_11_/_0.5)]"></div>
+<aside id="chatOffcanvas" class="fixed top-0 end-0 h-full w-full max-w-sm z-[61] flex flex-col bg-[var(--surface-raised)] [border-inline-start:1px_solid_var(--border-subtle)] shadow-[var(--shadow-xl)] [transform:translateX(100%)] [transition:transform_0.25s_cubic-bezier(0.4,0,0.2,1)]" aria-label="Messages">
+
+  <!-- Conversation list view -->
+  <div id="chatListView" class="flex flex-col h-full">
+    <div class="flex items-center justify-between px-4 py-3.5 border-b shrink-0 border-[var(--border-subtle)]">
+      <p class="font-display font-bold text-[15px]">Messages</p>
+      <button type="button" class="header-icon-btn chat-offcanvas-close" aria-label="Close chat"><i class="icon-x text-[16px]"></i></button>
+    </div>
+    <div class="p-3 shrink-0">
+      <div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-[var(--surface-sunken)]">
+        <i class="icon-search text-[13px] text-[var(--text-tertiary)]"></i>
+        <input type="text" placeholder="Search conversations…" class="flex-1 bg-transparent border-0 outline-none text-[13px]">
+      </div>
+    </div>
+    <div class="flex-1 overflow-y-auto scroll-thin">
+      <p class="px-4 pt-1 pb-2 text-[10.5px] font-semibold uppercase tracking-wide text-[var(--text-tertiary)]">This week</p>
+      <button type="button" class="chat-conv-item w-full flex items-start gap-3 px-4 py-3 hover:bg-[var(--surface-sunken)] text-start" data-chat-name="Ryan Cole" data-chat-avatar="assets/img/avatar/avatar-03.jpg">
+        <span class="relative shrink-0">
+          <img src="assets/avatar-03-CMAwRMpe.jpg" class="size-10 rounded-full object-cover" alt="Ryan Cole avatar">
+          <span class="absolute bottom-0 end-0 size-2.5 rounded-full border-2 bg-[var(--color-success-500)] border-[var(--surface-raised)]"></span>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="flex items-center justify-between gap-2"><span class="font-semibold text-[13px] truncate">Ryan Cole</span><span class="text-[10.5px] shrink-0 text-[var(--text-tertiary)]">2m</span></span>
+          <span class="block text-[12px] truncate text-[var(--text-secondary)]">Can you review the Q3 forecast deck?</span>
+        </span>
+      </button>
+      <button type="button" class="chat-conv-item w-full flex items-start gap-3 px-4 py-3 hover:bg-[var(--surface-sunken)] text-start" data-chat-name="Priya Nair" data-chat-avatar="assets/img/avatar/avatar-16.jpg">
+        <span class="relative shrink-0">
+          <img src="assets/avatar-16-OUv867cs.jpg" class="size-10 rounded-full object-cover" alt="Priya Nair avatar">
+          <span class="absolute bottom-0 end-0 size-2.5 rounded-full border-2 bg-[var(--color-success-500)] border-[var(--surface-raised)]"></span>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="flex items-center justify-between gap-2"><span class="font-semibold text-[13px] truncate">Priya Nair</span><span class="text-[10.5px] shrink-0 text-[var(--text-tertiary)]">1h</span></span>
+          <span class="block text-[12px] truncate text-[var(--text-secondary)]">Invoice #4471 has been approved ✅</span>
+        </span>
+      </button>
+      <button type="button" class="chat-conv-item w-full flex items-start gap-3 px-4 py-3 hover:bg-[var(--surface-sunken)] text-start" data-chat-name="Diego Fernandez" data-chat-avatar="assets/img/avatar/avatar-05.jpg">
+        <img src="assets/avatar-05-C9uvGOoI.jpg" class="size-10 rounded-full object-cover shrink-0" alt="Diego Fernandez avatar">
+        <span class="min-w-0 flex-1">
+          <span class="flex items-center justify-between gap-2"><span class="font-semibold text-[13px] truncate">Diego Fernandez</span><span class="text-[10.5px] shrink-0 text-[var(--text-tertiary)]">3h</span></span>
+          <span class="block text-[12px] truncate text-[var(--text-secondary)]">Shipment for order #8821 delayed</span>
+        </span>
+      </button>
+
+      <p class="px-4 pt-3 pb-2 text-[10.5px] font-semibold uppercase tracking-wide text-[var(--text-tertiary)]">Earlier</p>
+      <button type="button" class="chat-conv-item w-full flex items-start gap-3 px-4 py-3 hover:bg-[var(--surface-sunken)] text-start" data-chat-name="Sofia Reyes" data-chat-avatar="assets/img/avatar/avatar-21.jpg">
+        <img src="assets/avatar-21-oHVmObUk.jpg" class="size-10 rounded-full object-cover shrink-0" alt="Sofia Reyes avatar">
+        <span class="min-w-0 flex-1">
+          <span class="flex items-center justify-between gap-2"><span class="font-semibold text-[13px] truncate">Sofia Reyes</span><span class="text-[10.5px] shrink-0 text-[var(--text-tertiary)]">Mon</span></span>
+          <span class="block text-[12px] truncate text-[var(--text-secondary)]">Brand assets are ready for review</span>
+        </span>
+      </button>
+      <button type="button" class="chat-conv-item w-full flex items-start gap-3 px-4 py-3 hover:bg-[var(--surface-sunken)] text-start" data-chat-name="Alex Morgan" data-chat-avatar="assets/img/avatar/avatar-04.jpg">
+        <img src="assets/avatar-04-a9Y1EXhu.jpg" class="size-10 rounded-full object-cover shrink-0" alt="Alex Morgan avatar">
+        <span class="min-w-0 flex-1">
+          <span class="flex items-center justify-between gap-2"><span class="font-semibold text-[13px] truncate">Alex Morgan</span><span class="text-[10.5px] shrink-0 text-[var(--text-tertiary)]">Mon</span></span>
+          <span class="block text-[12px] truncate text-[var(--text-secondary)]">Thanks for the fast delivery! 🙌</span>
+        </span>
+      </button>
+      <button type="button" class="chat-conv-item w-full flex items-start gap-3 px-4 py-3 hover:bg-[var(--surface-sunken)] text-start" data-chat-name="Marcus Lee" data-chat-avatar="assets/img/avatar/avatar-15.jpg">
+        <img src="assets/avatar-15-DU7Y08Sx.jpg" class="size-10 rounded-full object-cover shrink-0" alt="Marcus Lee avatar">
+        <span class="min-w-0 flex-1">
+          <span class="flex items-center justify-between gap-2"><span class="font-semibold text-[13px] truncate">Marcus Lee</span><span class="text-[10.5px] shrink-0 text-[var(--text-tertiary)]">Fri</span></span>
+          <span class="block text-[12px] truncate text-[var(--text-secondary)]">Can we push the sync to 3pm?</span>
+        </span>
+      </button>
+      <button type="button" class="chat-conv-item w-full flex items-start gap-3 px-4 py-3 hover:bg-[var(--surface-sunken)] text-start" data-chat-name="Nova Retail Team" data-chat-avatar="assets/img/avatar/avatar-19.jpg">
+        <img src="assets/avatar-19-DUF2O7YC.jpg" class="size-10 rounded-full object-cover shrink-0" alt="Nova Retail Team avatar">
+        <span class="min-w-0 flex-1">
+          <span class="flex items-center justify-between gap-2"><span class="font-semibold text-[13px] truncate">Nova Retail Team</span><span class="text-[10.5px] shrink-0 text-[var(--text-tertiary)]">Thu</span></span>
+          <span class="block text-[12px] truncate text-[var(--text-secondary)]">Payment of $2,480 confirmed</span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Thread view -->
+  <div id="chatThreadView" class="hidden flex-col h-full">
+    <div class="flex items-center gap-3 px-4 py-3.5 border-b shrink-0 border-[var(--border-subtle)]">
+      <button type="button" id="chatThreadBack" class="header-icon-btn" aria-label="Back to conversations"><i class="icon-arrow-left text-[16px]"></i></button>
+      <img id="chatThreadAvatar" src="assets/avatar-03-CMAwRMpe.jpg" class="size-8 rounded-full object-cover shrink-0" alt="Chat contact avatar">
+      <span class="min-w-0 flex-1">
+        <span id="chatThreadName" class="block font-semibold text-[13px] truncate"></span>
+        <span class="flex items-center gap-1 text-[10.5px] text-[var(--color-success-500)]"><span class="size-1.5 rounded-full bg-[var(--color-success-500)]"></span>Online</span>
+      </span>
+      <button type="button" class="header-icon-btn chat-offcanvas-close" aria-label="Close chat"><i class="icon-x text-[16px]"></i></button>
+    </div>
+    <div class="flex-1 overflow-y-auto scroll-thin p-4 space-y-3">
+      <div class="flex justify-start">
+        <div class="max-w-[75%] rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-[13px] bg-[var(--surface-sunken)]">Hey! Can you review the Q3 forecast deck when you get a chance?</div>
+      </div>
+      <div class="flex justify-end">
+        <div class="max-w-[75%] rounded-2xl rounded-br-sm px-3.5 py-2.5 text-[13px] text-white bg-[var(--color-primary-600)]">Sure, I'll take a look this afternoon.</div>
+      </div>
+      <div class="flex justify-start">
+        <div class="max-w-[75%] rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-[13px] bg-[var(--surface-sunken)]">Thanks! No rush, end of day is fine.</div>
+      </div>
+    </div>
+    <div class="p-3 border-t shrink-0 flex items-center gap-2 border-[var(--border-subtle)]">
+      <input type="text" placeholder="Type a message…" class="flex-1 px-3.5 py-2.5 rounded-xl text-[13px] border-0 outline-none bg-[var(--surface-sunken)]">
+      <button type="button" class="grid place-items-center size-9 rounded-xl shrink-0 text-white bg-[var(--color-primary-600)]" aria-label="Send"><i class="icon-send text-[14px]"></i></button>
+    </div>
+  </div>
+
+</aside>
+
+<!-- ================= COMMAND PALETTE ================= -->
+<div id="cmdkBackdrop" class="cmdk-backdrop hidden items-start justify-center pt-24 px-4">
+  <div class="cmdk-panel w-full max-w-xl overflow-hidden animate-rise-in" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--border-subtle)]">
+      <i class="icon-command text-[16px] text-[var(--text-tertiary)]"></i>
+      <input id="cmdkInput" type="text" placeholder="Search pages, actions, customers…" autocomplete="off"
+        class="flex-1 bg-transparent border-0 outline-none text-[14px] placeholder:text-[var(--text-tertiary)]">
+      <kbd class="key">Esc</kbd>
+    </div>
+    <div id="cmdkResults" class="max-h-96 overflow-y-auto scroll-thin p-2">
+
+      <p class="px-2.5 pt-2 pb-1 text-[10.5px] font-semibold uppercase tracking-wide text-[var(--text-tertiary)]">Navigate</p>
+      <button type="button" class="cmdk-item w-full flex items-center gap-3 px-2.5 py-2.5 rounded-lg text-left" data-label="Dashboard Overview">
+        <i class="icon-layout-dashboard text-[15px] text-[var(--color-primary-600)]"></i>
+        <span class="text-[13px] font-medium">Dashboard Overview</span>
+      </button>
+      <button type="button" class="cmdk-item w-full flex items-center gap-3 px-2.5 py-2.5 rounded-lg text-left" data-label="Analytics">
+        <i class="icon-chart-no-axes-column text-[15px] text-[var(--color-primary-600)]"></i>
+        <span class="text-[13px] font-medium">Analytics</span>
+      </button>
+      <button type="button" class="cmdk-item w-full flex items-center gap-3 px-2.5 py-2.5 rounded-lg text-left" data-label="Invoices">
+        <i class="icon-receipt text-[15px] text-[var(--color-primary-600)]"></i>
+        <span class="text-[13px] font-medium">Invoices</span>
+      </button>
+      <button type="button" class="cmdk-item w-full flex items-center gap-3 px-2.5 py-2.5 rounded-lg text-left" data-label="Customers">
+        <i class="icon-users text-[15px] text-[var(--color-primary-600)]"></i>
+        <span class="text-[13px] font-medium">Customers</span>
+      </button>
+
+      <p class="px-2.5 pt-3 pb-1 text-[10.5px] font-semibold uppercase tracking-wide text-[var(--text-tertiary)]">Quick actions</p>
+      <button type="button" class="cmdk-item w-full flex items-center gap-3 px-2.5 py-2.5 rounded-lg text-left" data-label="Create new invoice">
+        <i class="icon-plus text-[15px] text-[var(--color-accent-500)]"></i>
+        <span class="text-[13px] font-medium">Create new invoice</span>
+      </button>
+      <button type="button" class="cmdk-item w-full flex items-center gap-3 px-2.5 py-2.5 rounded-lg text-left" data-label="Invite team member">
+        <i class="icon-user-plus text-[15px] text-[var(--color-accent-500)]"></i>
+        <span class="text-[13px] font-medium">Invite team member</span>
+      </button>
+      <button type="button" class="cmdk-item w-full flex items-center gap-3 px-2.5 py-2.5 rounded-lg text-left" data-label="Toggle theme">
+        <i class="icon-sun-medium text-[15px] text-[var(--color-accent-500)]"></i>
+        <span class="text-[13px] font-medium">Toggle theme</span>
+      </button>
+
+    </div>
+  </div>
+</div>
+            <!-- ================= BREADCRUMB BAR ================= -->
+<div class="px-4 lg:px-6 py-3 border-b border-[var(--border-subtle)] bg-[var(--surface-sunken)]">
+  <div class="flex flex-wrap items-center justify-between gap-2 max-w-[1600px] mx-auto">
+    <h2 class="font-display font-bold text-[13px] tracking-wide uppercase">Vehicle Details</h2>
+    <div class="flex items-center gap-1.5 text-[12px] font-medium">
+      <a href="index.html" class="text-[var(--color-primary-600)]">Dashboards</a>
+      <span class="text-[var(--text-tertiary)]">/</span>
+      <span class="text-[var(--text-tertiary)]">Vehicle Details</span>
+    </div>
+  </div>
+</div>
+            <main class="p-4 lg:p-6 space-y-6 max-w-full mx-auto w-full">
+
+                <div id="vehicleDetails" class="space-y-6">
+
+                    <div>
+                        <!-- ============ Hero ============ -->
+                        <div class="vd-hero animate-rise-in">
+                            <i data-vd-watermark class="vd-watermark"></i>
+                            <a href="logistics-vehicles.html" class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-white/75 hover:text-white"><i class="icon-arrow-left text-[13px]"></i>Back to vehicles</a>
+
+                            <div class="mt-5 flex flex-wrap items-start justify-between gap-8">
+                                <div class="min-w-0 flex items-start gap-4">
+                                    <span class="vd-glass grid place-items-center size-16 rounded-2xl shrink-0"><i data-vd-icon class="text-[28px]" style="color: var(--tone)"></i></span>
+                                    <div class="min-w-0">
+                                        <div class="flex flex-wrap items-center gap-3">
+                                            <h1 data-vd="id" class="font-display font-extrabold text-[34px] leading-none tracking-tight">TRK-4471</h1>
+                                            <span class="vd-pill"><span class="relative flex size-2"><span data-vd-ping class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background: var(--tone)"></span><span class="relative inline-flex rounded-full size-2" style="background: var(--tone)"></span></span><span data-vd="status">Active</span></span>
+                                        </div>
+                                        <p class="mt-2 text-[14px] text-white/75" data-vd="model"></p>
+                                        <div class="mt-4 flex flex-wrap gap-2">
+                                            <span class="vd-chip vd-glass"><i class="icon-truck text-[13px]"></i><span data-vd="type"></span></span>
+                                            <span class="vd-chip vd-glass"><i class="icon-package text-[13px]"></i><span data-vd="capacity"></span> payload</span>
+                                            <span class="vd-chip vd-glass"><i class="icon-fuel text-[13px]"></i><span data-vd="fuel"></span></span>
+                                            <span class="vd-chip vd-glass"><i class="icon-map-pin text-[13px]"></i><span data-vd="location"></span></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="vd-glass rounded-2xl p-4 flex items-center gap-5" data-vd-hero-rings></div>
+                            </div>
+
+                            <div class="mt-7 flex flex-wrap items-center gap-2.5">
+                                <button type="button" class="vd-btn-solid" data-vd-action data-title="Service scheduled" data-message="A service slot has been booked for {id}."><i class="icon-wrench text-[14px]"></i>Schedule Service</button>
+                                <button type="button" class="vd-btn-glass vd-glass" data-vd-action data-title="Live location opened" data-message="Showing the live GPS position of {id}."><i class="icon-map-pinned text-[14px]"></i>Live Location</button>
+                                <button type="button" class="vd-btn-glass vd-glass" data-vd-action data-title="Report downloaded" data-message="The fleet report for {id} is ready."><i class="icon-file-down text-[14px]"></i>Export Report</button>
+                            </div>
+                        </div>
+
+                        <!-- ============ KPI strip (overlaps hero) ============ -->
+                        <div class="vd-kpis grid grid-cols-2 lg:grid-cols-4 gap-4" data-vd-kpis></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+                        <div class="xl:col-span-8 space-y-6 min-w-0">
+
+                            <div class="vd-card p-6 animate-rise-in" data-vd-journey></div>
+
+                            <div class="vd-card p-6 animate-rise-in">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div><h2 class="vd-card-title">Live telemetry</h2><p class="text-[11.5px] mt-0.5 text-[var(--text-tertiary)]">Streamed from the on-board unit</p></div>
+                                    <span class="badge-soft badge-success"><i class="icon-radio text-[10px]"></i>Connected</span>
+                                </div>
+                                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mt-5" data-vd-telemetry></div>
+                                <div class="mt-4">
+                                    <p class="vd-eyebrow mb-2.5">Tyre pressure (PSI)</p>
+                                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" data-vd-tyres></div>
+                                </div>
+                            </div>
+
+                            <div class="vd-card p-6 animate-rise-in">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div><h2 class="vd-card-title">Weekly activity</h2><p class="text-[11.5px] mt-0.5 text-[var(--text-tertiary)]">Trips completed per day, last 7 days</p></div>
+                                    <span class="badge-soft badge-primary"><span data-vd="utilisation">0%</span> utilised</span>
+                                </div>
+                                <div class="flex items-end gap-3 h-40 mt-6" data-vd-bars></div>
+                            </div>
+
+                            <div class="vd-card p-6 animate-rise-in">
+                                <h2 class="vd-card-title">Vehicle information</h2>
+                                <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[12.5px] mt-4" data-vd-info></dl>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <div class="vd-card p-6 animate-rise-in">
+                                    <h2 class="vd-card-title">Service history</h2>
+                                    <div class="vd-timeline mt-5 space-y-5" data-vd-history></div>
+                                </div>
+                                <div class="vd-card p-6 animate-rise-in">
+                                    <h2 class="vd-card-title">Recent trips</h2>
+                                    <div class="mt-4 space-y-3" data-vd-trips></div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <aside class="xl:col-span-4 space-y-6 xl:sticky xl:top-24">
+
+                            <div class="vd-card animate-rise-in">
+                                <div class="vd-driver-band"></div>
+                                <div class="px-6 pb-6">
+                                    <div class="-mt-10 flex items-end justify-between">
+                                        <img data-vd-avatar src="assets/avatar-01-HeDKQrqR.jpg" alt="Driver" class="size-[76px] rounded-full object-cover ring-4 ring-[var(--surface-raised)] shadow-lg">
+                                        <span class="badge-soft badge-primary mb-1" data-vd="driverRole">Fleet driver</span>
+                                    </div>
+                                    <p class="vd-eyebrow mt-4">Assigned driver</p>
+                                    <p class="font-display font-bold text-[18px] mt-1" data-vd="driver">&mdash;</p>
+                                    <div class="grid grid-cols-3 gap-2.5 mt-4">
+                                        <div class="vd-tile text-center !p-3"><p class="font-display font-bold text-[15px]"><i class="ph-fill ph-star text-[12px] text-[var(--color-accent-400)] align-[1px]"></i> <span data-vd="driverRating">4.8</span></p><p class="text-[10.5px] mt-0.5 text-[var(--text-tertiary)]">Rating</p></div>
+                                        <div class="vd-tile text-center !p-3"><p class="font-display font-bold text-[15px]" data-vd="driverTrips">0</p><p class="text-[10.5px] mt-0.5 text-[var(--text-tertiary)]">Trips</p></div>
+                                        <div class="vd-tile text-center !p-3"><p class="font-display font-bold text-[15px]" data-vd="onTime">0%</p><p class="text-[10.5px] mt-0.5 text-[var(--text-tertiary)]">On time</p></div>
+                                    </div>
+                                    <div class="mt-4 pt-4 border-t border-[var(--border-subtle)] space-y-2.5 text-[12.5px]">
+                                        <div class="flex items-center gap-2.5"><i class="icon-phone text-[14px] text-[var(--text-tertiary)]"></i><span data-vd="driverPhone"></span></div>
+                                        <div class="flex items-center gap-2.5"><i class="icon-id-card text-[14px] text-[var(--text-tertiary)]"></i><span data-vd="driverLicence"></span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="vd-card p-5 animate-rise-in">
+                                <div class="flex items-center justify-between mb-3.5">
+                                    <p class="vd-eyebrow">Current location</p>
+                                    <span class="text-[11px] text-[var(--text-tertiary)]">Last ping <strong class="text-[var(--text-primary)]" data-vd="ping"></strong></span>
+                                </div>
+                                <div class="vd-map" data-vd-map></div>
+                                <div class="flex items-center justify-between gap-3 mt-3.5">
+                                    <p class="font-display font-bold text-[15px] min-w-0 truncate" data-vd="location">&mdash;</p>
+                                    <span class="badge-soft badge-primary shrink-0"><span data-vd="speed"></span></span>
+                                </div>
+                            </div>
+
+                            <div class="vd-card p-6 animate-rise-in" data-vd-next></div>
+
+                            <div class="vd-card p-6 animate-rise-in">
+                                <p class="vd-eyebrow mb-3.5">Compliance &amp; documents</p>
+                                <div class="space-y-2.5" data-vd-docs></div>
+                            </div>
+
+                        </aside>
+                    </div>
+
+                </div>
+
+            </main>
+
+            <!-- Footer -->
+<footer class="px-4 lg:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] border-t text-[var(--text-tertiary)] bg-[var(--surface-card)] border-[var(--border-subtle)]">
+  <p>© 2026 Dreams Core. Crafted by <span class="font-semibold text-[var(--text-secondary)]">Dreams Technologies</span>.</p>
+  <div class="flex items-center gap-4">
+    <a href="https://dreamscore.dreamstechnologies.com/documentation/index.html" target="_blank" class="hover:underline">Documentation</a>
+    <a href="faq.html" class="hover:underline">Support</a>
+    <a href="https://dreamscore.dreamstechnologies.com/documentation/changelog.html" target="_blank" class="hover:underline">Changelog</a>
+  </div>
+</footer>
+<!-- End Footer -->
+        </div>
+    </div>
+
+    <!-- ============ Success Modal (generic) ============ -->
+    <div id="successModal" class="hs-overlay ui-modal hidden">
+        <div class="ui-modal-dialog !max-w-[360px] p-6 flex flex-col items-center text-center">
+            <span class="grid place-items-center size-14 rounded-full mb-3 badge-solid-success"><i class="icon-check text-[24px]"></i></span>
+            <p id="successModalTitle" class="font-display font-bold text-[15px]">Done</p>
+            <p id="successModalMessage" class="text-[12.5px] mt-1.5 text-[var(--text-tertiary)]"></p>
+            <button type="button" class="btn btn-primary w-full justify-center !text-[12.5px] mt-5" data-modal-close>Okay</button>
+        </div>
+    </div>
+
+    <!-- ============ Scroll to Top ============ -->
+    <button type="button" id="scrollToTopBtn" class="hidden fixed bottom-6 end-6 z-50 grid place-items-center size-11 rounded-full bg-primary-solid shadow-lg transition-all hover:scale-105" aria-label="Scroll to top">
+        <i class="icon-arrow-up text-[16px]"></i>
+    </button>
+    
+<!-- ApexCharts  -->
+<script src="assets/libs/apexcharts/apexcharts.min.js"></script>
+<!-- Wizard JS -->
+<!-- Flatpickr JS -->
+<script src="assets/libs/flatpickr/flatpickr.min.js"></script>
+<!-- FullCalendar JS -->
+
+<!-- Simplebar JS -->
+<script src="assets/libs/simplebar/simplebar.min.js"></script>
+<!-- Preline JS -->
+<script src="assets/libs/preline/preline.js"></script>
+<!-- Choices JS -->
+<script src="assets/libs/choices.js/public/assets/scripts/choices.min.js"></script>
+<!-- Chart.js JS -->
+    <script>
+    (function () {
+        // [id, make/model · year, type icon, badge, status icon, status, type, driver, avatar #, capacity, load %, location, trips, last service, odometer]
+        var V = [["TRK-4471","Volvo VNL 860 · 2023","truck","soft","navigation","Active","Heavy Truck","Marcus Reed","01","20 t",88,"I-40, Amarillo, TX","1,842","Sep 12, 2026","48,210 mi"],["TRK-2209","Freightliner Cascadia · 2022","truck","soft","navigation","Active","Heavy Truck","Priya Nair","03","20 t",74,"Atlanta, GA","1,610","Aug 28, 2026","61,935 mi"],["RFR-1120","Hino 338 Reefer · 2023","snowflake","soft","navigation","Active","Reefer","Tom Okafor","06","9 t",61,"Columbus, OH","1,205","Sep 30, 2026","22,480 mi"],["VAN-1187","Ford Transit 350 · 2024","van","soft","pause","Idle","Cargo Van","Elena Rodriguez","04","1.6 t",0,"Phoenix, AZ","934","Sep 04, 2026","11,260 mi"],["RFR-3302","Isuzu NPR Reefer · 2022","snowflake","soft","navigation","Active","Reefer","Liam Chen","07","5 t",82,"Hartford, CT","1,088","Aug 19, 2026","38,704 mi"],["BOX-7741","International MV607 · 2021","package","soft","pause","Idle","Box Truck","Hannah Wells","05","7 t",0,"Louisville, KY","1,347","Sep 21, 2026","54,119 mi"],["VAN-2250","Mercedes Sprinter 2500 · 2023","van","soft","wrench","Maintenance","Cargo Van","Carlos Vega","11","1.8 t",0,"Seattle, WA","802","Oct 02, 2026","19,847 mi"],["BOX-5518","Isuzu FTR · 2022","package","soft","navigation","Active","Box Truck","Aisha Bello","09","6 t",67,"Baton Rouge, LA","1,129","Sep 08, 2026","44,562 mi"],["RFR-4096","Hino 268A Reefer · 2021","snowflake","soft","navigation","Active","Reefer","Jacob Miller","12","8 t",54,"Savannah, GA","1,264","Jul 30, 2026","67,318 mi"],["TRK-5502","Kenworth T680 · 2020","truck","soft","octagon-alert","Out of Service","Heavy Truck","Grace Liu","10","20 t",0,"Sacramento, CA","1,976","Jun 14, 2026","112,904 mi"],["TRK-3390","Peterbilt 579 · 2022","truck","soft","pause","Idle","Heavy Truck","Noah Fischer","13","20 t",0,"Nashville, TN","1,503","Sep 17, 2026","58,226 mi"],["TRK-6618","Mack Anthem · 2024","truck","soft","navigation","Active","Heavy Truck","Sofia Marino","08","20 t",79,"Fort Stockton, TX","683","Sep 25, 2026","14,092 mi"],["RFR-8820","Isuzu NQR Reefer · 2021","snowflake","soft","wrench","Maintenance","Reefer","Unassigned",null,"5 t",0,"Boston, MA","1,021","Oct 04, 2026","49,551 mi"],["BOX-9027","Hino 195 Box · 2023","package","soft","navigation","Active","Box Truck","Victor Alvarez","25","4 t",91,"Lincoln, NE","726","Sep 02, 2026","27,740 mi"]];
+        var TONE = { 'Active': '#34d399', 'Idle': '#fbbf24', 'Maintenance': '#60a5fa', 'Out of Service': '#f87171' };
+        var DOCS = [['Insurance policy', 'icon-shield-check'], ['Registration', 'icon-file-text'], ['Safety inspection', 'icon-clipboard-check']];
+        var SERVICES = [['Oil &amp; filter change', 380, 'icon-droplets'], ['Brake inspection', 640, 'icon-disc-3'], ['Tyre rotation &amp; balance', 290, 'icon-circle-dot'], ['Full safety inspection', 520, 'icon-clipboard-check']];
+        var TRIPS = [['Dallas, TX', 'Houston, TX'], ['Atlanta, GA', 'Charlotte, NC'], ['Columbus, OH', 'Chicago, IL'], ['Phoenix, AZ', 'Denver, CO'], ['Boston, MA', 'Hartford, CT'], ['Seattle, WA', 'Portland, OR']];
+
+        var q = new URLSearchParams(location.search).get('id');
+        var v = V.filter(function (x) { return x[0] === q; })[0] || V[0];
+        if (!v) return;
+
+        var root = document.getElementById('vehicleDetails');
+        var seed = 0; for (var i = 0; i < v[0].length; i++) seed += v[0].charCodeAt(i);
+        var uid = 0;
+        var $ = function (sel) { return root.querySelector(sel); };
+        var fmt = function (d) { return d.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }); };
+        var addDays = function (d, n) { var r = new Date(d.getTime()); r.setDate(r.getDate() + n); return r; };
+        var num = function (s) { return parseInt(String(s).replace(/[^\d]/g, ''), 10) || 0; };
+        var setAll = function (key, val) { root.querySelectorAll('[data-vd="' + key + '"]').forEach(function (el) { el.textContent = val; }); };
+        var pick = function (k, mod) { return (seed * (k + 3) + k * 11) % mod; };
+
+        var status = v[5];
+        var active = status === 'Active';
+        var tone = TONE[status] || '#34d399';
+        var parts = v[1].split(' · ');
+        var odometer = num(v[14]);
+        var lastService = new Date(v[13]);
+        var driverAssigned = v[7] !== 'Unassigned';
+        var heavy = v[6] === 'Heavy Truck' || v[6] === 'Box Truck';
+        var fuel = active ? 38 + pick(1, 52) : 18 + pick(1, 70);
+        var utilisation = Math.min(96, 48 + seed % 40);
+
+        // ---------- helpers ----------
+        function ring(p, size, stroke, color, track, big, small, light) {
+            var r = (size - stroke) / 2, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(100, p)) / 100);
+            return '<div class="relative shrink-0" style="width:' + size + 'px;height:' + size + 'px"><svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" class="-rotate-90">' +
+                '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="' + track + '" stroke-width="' + stroke + '"/>' +
+                '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="' + stroke + '" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg>' +
+                '<div class="absolute inset-0 grid place-items-center text-center leading-none"><div><p class="font-display font-extrabold" style="font-size:' + Math.round(size * .26) + 'px' + (light ? ';color:#fff' : '') + '">' + big + '</p>' + (small ? '<p style="font-size:10px;margin-top:3px;opacity:.65' + (light ? ';color:#fff' : '') + '">' + small + '</p>' : '') + '</div></div></div>';
+        }
+        function spark(seedOffset, color) {
+            var id = 'vds' + (uid++), pts = [], n = 9;
+            for (var k = 0; k < n; k++) pts.push(24 + (seed * (k + 3 + seedOffset) * 7) % 60);
+            var w = 96, h = 34, step = w / (n - 1);
+            var line = pts.map(function (y, k) { return (k ? 'L' : 'M') + (k * step).toFixed(1) + ' ' + (h - y / 100 * h).toFixed(1); }).join(' ');
+            return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" class="shrink-0 hidden sm:block"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + color + '" stop-opacity=".35"/><stop offset="1" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>' +
+                '<path d="' + line + ' L' + w + ' ' + h + ' L0 ' + h + ' Z" fill="url(#' + id + ')"/><path d="' + line + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        }
+
+        // ---------- hero ----------
+        document.title = v[0] + ' – Vehicle Details';
+        root.style.setProperty('--tone', tone);
+        if (!active) $('[data-vd-ping]').classList.remove('animate-ping');
+        $('[data-vd-icon]').className = 'icon-' + v[2] + ' text-[28px]';
+        $('[data-vd-watermark]').className = 'icon-' + v[2] + ' vd-watermark';
+        setAll('id', v[0]); setAll('model', v[1]); setAll('status', status); setAll('type', v[6]);
+        setAll('capacity', v[9]); setAll('fuel', 'Diesel'); setAll('location', v[11]);
+        setAll('utilisation', utilisation + '%');
+        setAll('speed', active ? (52 + pick(2, 14)) + ' mph' : 'Stationary');
+        setAll('ping', active ? '1 min ago' : (5 + pick(3, 40)) + ' min ago');
+
+        var loadColor = v[10] > 85 ? '#fbbf24' : '#34d399';
+        $('[data-vd-hero-rings]').innerHTML =
+            '<div class="flex items-center gap-3">' + ring(v[10], 84, 8, loadColor, 'rgba(255,255,255,.14)', v[10] + '%', 'Load', true) + '</div>' +
+            '<span class="w-px self-stretch bg-white/15"></span>' +
+            '<div class="flex items-center gap-3">' + ring(fuel, 84, 8, fuel < 30 ? '#f87171' : '#7dd3fc', 'rgba(255,255,255,.14)', fuel + '%', 'Fuel', true) + '</div>' +
+            '<span class="w-px self-stretch bg-white/15 hidden sm:block"></span>' +
+            '<div class="hidden sm:block"><p class="text-[10.5px] font-bold tracking-widest uppercase text-white/55">Speed</p><p class="font-display font-extrabold text-[30px] leading-none mt-1.5">' + (active ? 52 + pick(2, 14) : 0) + '<span class="text-[13px] font-semibold text-white/60"> mph</span></p><p class="text-[11px] mt-2 text-white/60">' + (active ? 'Cruising' : 'Parked') + '</p></div>';
+
+        // ---------- KPI strip ----------
+        var kpis = [
+            ['Total trips', v[12], 'icon-route', '+' + (3 + pick(4, 9)) + '% this month', '#24997c'],
+            ['Odometer', v[14], 'icon-gauge', '~' + (400 + pick(5, 300)) + ' mi / week', '#3b82f6'],
+            ['Utilisation', utilisation + '%', 'icon-activity', active ? 'Above fleet avg.' : 'Below fleet avg.', '#d98a06'],
+            ['Last service', v[13], 'icon-clipboard-check', 'Next due ' + fmt(addDays(lastService, 90)), '#16a34a']
+        ];
+        $('[data-vd-kpis]').innerHTML = kpis.map(function (k, i) {
+            return '<div class="vd-kpi animate-rise-in"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><p class="vd-kpi-label flex items-center gap-1.5"><i class="' + k[2] + ' text-[13px]"></i>' + k[0] + '</p><p class="vd-kpi-value ' + (i === 3 ? '!text-[19px] !mt-2' : '') + '">' + k[1] + '</p></div>' + spark(i * 5, k[4]) + '</div><p class="text-[11px] mt-2.5 text-[var(--text-tertiary)]">' + k[3] + '</p></div>';
+        }).join('');
+
+        // ---------- journey ----------
+        var trip = TRIPS[seed % TRIPS.length];
+        var total = 240 + pick(6, 520);
+        var prog = active ? 30 + pick(7, 55) : 0;
+        var left = Math.round(total * (1 - prog / 100));
+        var eta = new Date(Date.now() + (left / 55) * 3600000);
+        var etaText = eta.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        var jr = $('[data-vd-journey]');
+        if (active) {
+            jr.innerHTML =
+                '<div class="flex flex-wrap items-start justify-between gap-3"><div><p class="vd-eyebrow">Live journey</p><h2 class="vd-card-title mt-1">' + trip[0] + ' <span class="text-[var(--text-tertiary)]">&rarr;</span> ' + trip[1] + '</h2></div><span class="badge-soft badge-success"><i class="icon-navigation text-[10px]"></i>On schedule</span></div>' +
+                '<div class="mt-7 px-3"><div class="vd-route"><div class="vd-route-fill" style="width:' + prog + '%"></div><span class="vd-route-truck" style="inset-inline-start:' + prog + '%"><i class="icon-' + v[2] + ' text-[14px]"></i></span></div>' +
+                '<div class="flex justify-between mt-4 text-[12px]"><div><p class="font-semibold">' + trip[0] + '</p><p class="text-[11px] text-[var(--text-tertiary)]">Departed 6:' + (10 + pick(8, 40)) + ' AM</p></div><div class="text-end"><p class="font-semibold">' + trip[1] + '</p><p class="text-[11px] text-[var(--text-tertiary)]">ETA ' + etaText + '</p></div></div></div>' +
+                '<div class="grid grid-cols-3 gap-3 mt-6"><div class="vd-tile"><p class="vd-eyebrow">Progress</p><p class="font-display font-bold text-[18px] mt-1">' + prog + '%</p></div><div class="vd-tile"><p class="vd-eyebrow">Remaining</p><p class="font-display font-bold text-[18px] mt-1">' + left + ' mi</p></div><div class="vd-tile"><p class="vd-eyebrow">Total distance</p><p class="font-display font-bold text-[18px] mt-1">' + total + ' mi</p></div></div>';
+        } else {
+            var msg = { 'Idle': 'Parked and available for dispatch', 'Maintenance': 'In the workshop &mdash; back on the road after the current service', 'Out of Service': 'Out of service while awaiting spare parts' }[status] || 'Not on a trip';
+            jr.innerHTML = '<div class="flex flex-wrap items-center justify-between gap-4"><div class="flex items-center gap-4"><span class="grid place-items-center size-14 rounded-2xl" style="background:color-mix(in oklab,' + tone + ' 16%,transparent);color:' + tone + '"><i class="icon-map-pin text-[24px]"></i></span><div><p class="vd-eyebrow">Journey</p><h2 class="vd-card-title mt-1">No active trip</h2><p class="text-[12.5px] mt-1 text-[var(--text-tertiary)]">' + msg + ' in ' + v[11] + '.</p></div></div><button type="button" class="btn btn-outline !text-[12.5px]" data-vd-action data-title="Trip assigned" data-message="A new trip request was created for {id}."><i class="icon-plus text-[13px]"></i>Assign trip</button></div>';
+        }
+
+        // ---------- telemetry ----------
+        var temp = active ? 188 + pick(9, 14) : 74 + pick(9, 10);
+        var batt = (12.3 + pick(10, 14) / 10).toFixed(1);
+        var mpg = heavy ? (5.8 + pick(11, 18) / 10).toFixed(1) : (14 + pick(11, 40) / 10).toFixed(1);
+        var tele = [
+            ['Fuel level', fuel + '%', ring(fuel, 54, 6, fuel < 30 ? '#ef4444' : 'var(--color-primary-500)', 'var(--surface-overlay)', '', false), 'icon-fuel'],
+            ['Engine temp', temp + '°F', ring(Math.min(100, (temp - 60) / 1.6), 54, 6, temp > 200 ? '#f59e0b' : 'var(--color-info-500)', 'var(--surface-overlay)', '', false), 'icon-thermometer'],
+            ['Battery', batt + ' V', ring(Math.min(100, (batt - 11) / 3.4 * 100), 54, 6, 'var(--color-success-500)', 'var(--surface-overlay)', '', false), 'icon-battery-charging'],
+            ['Efficiency', mpg + '<span class="text-[11px] font-semibold text-[var(--text-tertiary)]"> mpg</span>', ring(Math.min(100, mpg / (heavy ? 8.5 : 20) * 100), 54, 6, 'var(--color-accent-500)', 'var(--surface-overlay)', '', false), 'icon-leaf']
+        ];
+        $('[data-vd-telemetry]').innerHTML = tele.map(function (t) {
+            return '<div class="vd-tile flex items-center gap-3">' + t[2] + '<div class="min-w-0"><p class="text-[10.5px] text-[var(--text-tertiary)] flex items-center gap-1"><i class="' + t[3] + ' text-[11px]"></i>' + t[0] + '</p><p class="font-display font-bold text-[17px] mt-0.5 truncate">' + t[1] + '</p></div></div>';
+        }).join('');
+        var base = heavy ? 98 : 62;
+        $('[data-vd-tyres]').innerHTML = ['Front left', 'Front right', 'Rear left', 'Rear right'].map(function (n, k) {
+            var psi = base + pick(12 + k, 7) - 2, low = psi < base - 1;
+            return '<div class="vd-tile flex items-center justify-between !py-2.5"><span class="text-[11.5px] text-[var(--text-tertiary)]">' + n + '</span><span class="font-display font-bold text-[14px] ' + (low ? 'text-[var(--color-warning-600)]' : '') + '">' + psi + '</span></div>';
+        }).join('');
+
+        // ---------- weekly activity ----------
+        var counts = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(function (d, i) {
+            return [d, active ? 2 + (seed * (i + 3)) % 6 : (status === 'Idle' ? (seed * (i + 2)) % 3 : 0)];
+        });
+        var peak = Math.max.apply(null, counts.map(function (c) { return c[1]; }));
+        $('[data-vd-bars]').innerHTML = counts.map(function (c) {
+            var h = Math.max(5, c[1] / 8 * 100);
+            return '<div class="flex-1 flex flex-col items-center justify-end gap-2 h-full"><span class="text-[11.5px] font-bold tabular-nums">' + c[1] + '</span><div class="vd-bar ' + (peak && c[1] === peak ? 'is-peak' : '') + '" style="height:' + h + '%;' + (c[1] ? '' : 'opacity:.25') + '" title="' + c[0] + ': ' + c[1] + ' trips"></div><span class="text-[10.5px] font-semibold text-[var(--text-tertiary)]">' + c[0] + '</span></div>';
+        }).join('');
+
+        // ---------- vehicle information ----------
+        var info = [['Vehicle ID', v[0], 'icon-hash'], ['Make & model', parts[0], 'icon-truck'], ['Model year', parts[1] || '—', 'icon-calendar'], ['Vehicle type', v[6], 'icon-layers'],
+            ['Payload capacity', v[9], 'icon-package'], ['Fuel type', 'Diesel', 'icon-fuel'], ['VIN', '1FUJ' + (100000 + seed * 913) + 'K' + (seed % 90 + 10), 'icon-scan-barcode'], ['Licence plate', v[0].slice(0, 3) + '-' + (4000 + seed * 7 % 5000), 'icon-id-card']];
+        $('[data-vd-info]').innerHTML = info.map(function (r) {
+            return '<div class="flex items-center gap-3 rounded-xl px-3.5 py-3 bg-[var(--surface-sunken)]"><span class="grid place-items-center size-8 rounded-lg shrink-0 bg-[var(--surface-raised)] border border-[var(--border-subtle)]"><i class="' + r[2] + ' text-[14px] text-[var(--color-primary-600)]"></i></span><div class="min-w-0"><p class="text-[10.5px] text-[var(--text-tertiary)]">' + r[0] + '</p><p class="font-semibold truncate tabular-nums">' + r[1] + '</p></div></div>';
+        }).join('');
+
+        // ---------- service history ----------
+        $('[data-vd-history]').innerHTML = [0, 1, 2].map(function (k) {
+            var s = SERVICES[(seed + k) % SERVICES.length];
+            return '<div class="flex items-start gap-4"><span class="vd-dot"><i class="' + s[2] + ' text-[15px]"></i></span><div class="flex-1 min-w-0 pt-0.5"><div class="flex items-center justify-between gap-2"><p class="text-[13px] font-semibold">' + s[0] + '</p><span class="text-[12.5px] font-bold tabular-nums">$' + (s[1] + k * 35) + '</span></div><p class="text-[11.5px] mt-0.5 text-[var(--text-tertiary)]">' + fmt(addDays(lastService, -k * 84)) + ' &middot; ' + Math.max(0, odometer - k * 9800).toLocaleString('en-US') + ' mi</p></div></div>';
+        }).join('');
+
+        // ---------- recent trips ----------
+        $('[data-vd-trips]').innerHTML = [0, 1, 2].map(function (k) {
+            var t = TRIPS[(seed + k * 2 + 1) % TRIPS.length], done = k > 0 || !active;
+            return '<div class="rounded-xl p-3.5 bg-[var(--surface-sunken)] border border-[var(--border-subtle)]"><div class="flex items-center justify-between gap-2"><span class="text-[11px] font-bold ' + (done ? 'text-[var(--color-success-600)]' : 'text-[var(--color-primary-600)]') + '">' + (done ? 'Delivered' : 'In transit') + '</span><span class="text-[11px] text-[var(--text-tertiary)]">' + (200 + pick(14 + k, 700)) + ' mi</span></div><div class="flex items-center gap-2 mt-2 text-[12.5px] font-semibold"><span class="size-2 rounded-full border-2 border-[var(--color-primary-500)]"></span><span class="truncate">' + t[0] + '</span><span class="flex-1 border-t border-dashed border-[var(--border-strong)]"></span><i class="icon-map-pin text-[12px] text-[var(--color-danger-500)]"></i><span class="truncate">' + t[1] + '</span></div></div>';
+        }).join('');
+
+        // ---------- driver ----------
+        setAll('driver', v[7]);
+        setAll('driverRole', driverAssigned ? 'Fleet driver' : 'Unassigned');
+        setAll('driverRating', (4.5 + pick(15, 5) / 10).toFixed(1));
+        setAll('driverTrips', driverAssigned ? 180 + pick(16, 420) : 0);
+        setAll('onTime', driverAssigned ? 90 + pick(17, 9) + '%' : '—');
+        setAll('driverPhone', driverAssigned ? '+1 (' + (200 + pick(18, 700)) + ') 555-0' + (100 + pick(19, 90)) : '—');
+        setAll('driverLicence', driverAssigned ? 'CDL Class ' + (v[6] === 'Cargo Van' ? 'C' : 'A') + ' · valid' : '—');
+        var av = $('[data-vd-avatar]');
+        if (v[8]) { av.src = 'assets/img/avatar/avatar-' + v[8] + '.jpg'; av.alt = v[7]; } else { av.src = 'assets/img/avatar/avatar-02.jpg'; av.style.opacity = '.4'; }
+
+        // ---------- map ----------
+        var px = 30 + pick(20, 40), py = 30 + pick(21, 40);
+        $('[data-vd-map]').innerHTML = '<svg viewBox="0 0 300 168" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 size-full">' +
+            '<g stroke="var(--border-default)" stroke-width="1" opacity=".7"><path d="M0 40H300M0 92H300M0 140H300M52 0V168M128 0V168M214 0V168M270 0V168"/></g>' +
+            '<path d="M-10 130C60 120 90 60 150 78S250 40 310 30" fill="none" stroke="var(--color-primary-500)" stroke-width="5" stroke-linecap="round" opacity=".28"/>' +
+            '<path d="M-10 130C60 120 90 60 150 78S250 40 310 30" fill="none" stroke="var(--color-primary-500)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 7"/></svg>' +
+            '<span class="absolute grid place-items-center" style="left:' + px + '%;top:' + py + '%;transform:translate(-50%,-50%)"><span class="absolute size-12 rounded-full opacity-25 ' + (active ? 'animate-ping' : '') + '" style="background:' + tone + '"></span><span class="relative grid place-items-center size-9 rounded-full text-white shadow-lg" style="background:' + tone + ';border:3px solid var(--surface-raised)"><i class="icon-navigation text-[14px]"></i></span></span>';
+
+        // ---------- next service ----------
+        var due = addDays(lastService, 90), milesLeft = Math.max(0, 10000 - (odometer % 10000)), used = Math.round((10000 - milesLeft) / 100);
+        $('[data-vd-next]').innerHTML = '<p class="vd-eyebrow mb-4">Next service</p><div class="flex items-center gap-5">' +
+            ring(used, 92, 9, milesLeft < 2000 ? 'var(--color-warning-500)' : 'var(--color-success-500)', 'var(--surface-overlay)', used + '%', 'used', false) +
+            '<div class="min-w-0"><p class="font-display font-bold text-[20px] leading-tight">' + fmt(due) + '</p><p class="text-[12px] mt-1 text-[var(--text-tertiary)]">' + milesLeft.toLocaleString('en-US') + ' mi remaining</p><button type="button" class="btn btn-outline !text-[12px] !h-8 mt-3" data-vd-action data-title="Service scheduled" data-message="A service slot has been booked for {id}."><i class="icon-calendar-plus text-[12px]"></i>Book now</button></div></div>';
+
+        // ---------- documents ----------
+        $('[data-vd-docs]').innerHTML = DOCS.map(function (d, k) {
+            var exp = addDays(lastService, 120 + k * 95 + seed % 30);
+            return '<div class="vd-doc"><span class="grid place-items-center size-9 rounded-lg shrink-0 bg-[color-mix(in_oklab,var(--color-success-500)_14%,transparent)]"><i class="' + d[1] + ' text-[15px] text-[var(--color-success-600)]"></i></span><div class="flex-1 min-w-0"><p class="text-[12.5px] font-semibold">' + d[0] + '</p><p class="text-[11px] text-[var(--text-tertiary)]">Until ' + fmt(exp) + '</p></div><span class="badge-soft badge-success">Valid</span></div>';
+        }).join('');
+
+        // ---------- actions -> shared success popup ----------
+        root.querySelectorAll('[data-vd-action]').forEach(function (b) {
+            b.addEventListener('click', function () {
+                window.showSuccess(b.dataset.title, b.dataset.message.replace('{id}', v[0]));
+            });
+        });
+    })();
+    </script>
+
+</body>
+
+<!-- Mirrored from https://dreamscore.dreamstechnologies.com/tailwind/logistics-vehicle-details.html?id=RFR-4096 by HTTrack Website Copier/3.x [XR&CO], Tue, 03 Nov 2026 15:47:31 GMT -->
+</html>

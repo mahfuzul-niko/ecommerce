@@ -154,3 +154,9 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - **Selective Scope**: When requested to bring in functionality from `c:/laragon/www/v-1-stater`, only reference and port the specific part requested by the user.
 - **Refactor & Improve**: When porting reference code into this project, do not blindly copy-paste. Always modernize and improve the code to meet high standards (PHP 8.3 type declarations, modern Laravel 11/12/13 conventions, clean code, and security best practices).
 
+# Backend Dashboard Design Rules
+
+- **Theme Reference (`docs/backendtheme/`)**: Whenever designing, creating, or modifying backend dashboard pages, layouts, tables, navigation, widgets, cards, forms, or any administrative UI, always take the design patterns, HTML structure, color palettes, and styling from `docs/backendtheme/` (specifically `docs/backendtheme/index.html` and its assets).
+- **Design Consistency**: Ensure all backend pages remain strictly uniform, polished, and consistent with the `docs/backendtheme/` layout and styling.
+
+
