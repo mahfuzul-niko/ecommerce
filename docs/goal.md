@@ -32,24 +32,27 @@ POS sales and online orders share **one catalog, one inventory ledger, and one o
 | **Least privilege** | Staff and customers use separate guards. Every staff action is gated by RBAC and audit-logged. |
 | **Strict API contracts** | API Resources expose only public fields: never `cost_price`, internal notes, or agent IDs. |
 
-## 4. Actors
+## 4. Actors & Roles
 
-| Actor | Access | Auth |
-|---|---|---|
-| **Super Admin** | Everything: settings, finance reports, staff management | `web` (session) |
-| **Store Manager** | Products, stock adjustments, refunds approval, store-level reports | `web` (session) |
-| **POS Agent / Cashier** | POS screen, customer lookup, walk-in orders, shifts, fulfilling assigned online orders | `web` (session) |
-| **Customer** | One shared record. Online: browse, cart, checkout, orders, returns via API. In store: identified by phone at the POS for history, loyalty and credit | `sanctum` (token) online; no login at the POS |
-| **Guest Shopper** | Browse and guest cart (`cart_token`), merged on login | none / cart token |
+| Actor / Account Type | Role / Persona | Access & Responsibilities | Auth Guard |
+|---|---|---|---|
+| **Staff (`type: admin`)** | **Super Admin** (Spatie role) | Everything: settings, finance reports, staff management, store management | `web` (session) |
+| **Staff (`type: admin`)** | **Store Manager** (Spatie role) | Products, stock adjustments, refunds approval, store-level reports | `web` (session) |
+| **Staff (`type: admin`)** | **Cashier** (Spatie role) | POS screen, customer lookup, walk-in orders, shifts, fulfilling assigned online orders | `web` (session) |
+| **Customer (`type: user`)** | **Customer** | One shared record. Online: browse, cart, checkout, orders, returns via API. In store: identified by phone at the POS for history, loyalty and credit | `sanctum` (token) online; no login at the POS |
+| **Guest Shopper** | **Guest** | Browse and guest cart (`cart_token`), merged on login | none / cart token |
+
+> [!NOTE]
+> `type` on the `users` table (`admin` vs `user`) acts as the top-level account portal classifier. Inside `type: admin`, Spatie Laravel Permission provides granular RBAC (`Super Admin`, `Store Manager`, `Cashier`) with specific permissions (`products.edit`, `refunds.approve`, `pos.access`, etc.).
 
 ## 5. Roadmap & Deliverables
 
 ### Phase 1 — Multi-Guard Auth, Roles & Channel Foundation
 - [x] Session-based staff authentication with multi-identifier login (email / username / phone)
-- [x] Basic `role` on users
+- [x] User account `type` (`admin` vs `user`) with `UserTypeMiddleware` (`type:admin`)
 - [ ] `customers` table shared by POS and online (unique phone), with a Sanctum token guard for API login
 - [ ] Currency config (`config/shop.php`) read from `.env`, plus a money formatting helper
-- [ ] Granular RBAC (Spatie Laravel Permission): Super Admin, Store Manager, POS Agent
+- [ ] Granular RBAC (Spatie Laravel Permission) for staff (`type: admin`): Super Admin, Store Manager, Cashier
 - [ ] `branches` table: outlets and warehouses
 - [ ] `channels` table: `pos_<branch>`, `web_store`, `mobile_app`
 - [ ] Service layer skeleton in `app/Services/`

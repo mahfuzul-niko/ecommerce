@@ -6,14 +6,14 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class RoleMiddleware
+class UserTypeMiddleware
 {
     /**
      * Handle an incoming request.
      *
      * @param  Closure(Request): (Response)  $next
      */
-    public function handle(Request $request, Closure $next, string ...$roles): Response
+    public function handle(Request $request, Closure $next, string ...$types): Response
     {
         $user = $request->user();
 
@@ -21,21 +21,21 @@ class RoleMiddleware
             abort(401, 'Unauthorized.');
         }
 
-        $allowedRoles = [];
-        foreach ($roles as $role) {
-            foreach (explode(',', $role) as $item) {
+        $allowedTypes = [];
+        foreach ($types as $type) {
+            foreach (explode(',', $type) as $item) {
                 $trimmed = trim($item);
                 if ($trimmed !== '') {
-                    $allowedRoles[] = $trimmed;
+                    $allowedTypes[] = $trimmed;
                 }
             }
         }
 
-        if (empty($allowedRoles)) {
-            $allowedRoles = ['admin'];
+        if (empty($allowedTypes)) {
+            $allowedTypes = ['admin'];
         }
 
-        if (! in_array($user->role, $allowedRoles, true)) {
+        if (! in_array($user->type, $allowedTypes, true)) {
             abort(403, 'Forbidden. You do not have permission to access this resource.');
         }
 

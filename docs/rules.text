@@ -12,9 +12,20 @@ Whenever you update this file, let me know or we can integrate them into the age
 
 ### Code & Architecture Guidelines
 - **Backend Dashboard Theme Consistency**: Whenever creating, updating, or designing any backend/admin dashboard pages, layouts, tables, cards, forms, or components, always use the design language, layout structure, color schemes, and styling patterns from `docs/backendtheme/` (specifically `docs/backendtheme/index.html` and its assets). Maintain strict visual and structural consistency across the entire backend administration panel.
+- **Project Roadmap & Feature Specifications (`docs/goal.md` & `docs/features.md`)**:
+  - Always consult and follow [`docs/goal.md`](goal.md) and [`docs/features.md`](features.md) for architectural guidelines, domain models, database schemas, API specs, and feature priorities (P0 MVP, P1, P2).
+  - Adhere to the core principles: Integer money storage (paisa/cents; no floats), thin controllers with business logic in `app/Services/`, single customer record across POS & online, append-only inventory ledger, and concurrency-safe stock.
+  - **Account Types & Spatie RBAC Separation**:
+    - The `users` table uses column `type` (`admin` vs `user`) with `UserTypeMiddleware` (`type:admin`) to manage portal access (staff vs customers).
+    - Spatie Laravel Permission handles granular staff roles (`Super Admin`, `Store Manager`, `Cashier`) and permissions (`products.edit`, `refunds.approve`, etc.) for users where `type = 'admin'`.
+  - Keep roadmap items and feature checklists up-to-date in both files as features are completed.
 
 
 ### Workflow & Tooling Rules
-- 
+- **Initial Setup / Greenfield Database Migrations**:
+  - Because this application is in its initial development phase (pre-production), do NOT create separate incremental alteration migrations (e.g. `add_column_to...`, `rename_column_in...`).
+  - Modify the base table migration directly (e.g., in `0001_01_01_000000_create_users_table.php`) and run `php artisan migrate:fresh --seed`.
+  - Only introduce incremental alteration migrations once the schema has been deployed to production.
+
 
 

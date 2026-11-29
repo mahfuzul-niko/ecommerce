@@ -159,4 +159,26 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - **Theme Reference (`docs/backendtheme/`)**: Whenever designing, creating, or modifying backend dashboard pages, layouts, tables, navigation, widgets, cards, forms, or any administrative UI, always take the design patterns, HTML structure, color palettes, and styling from `docs/backendtheme/` (specifically `docs/backendtheme/index.html` and its assets).
 - **Design Consistency**: Ensure all backend pages remain strictly uniform, polished, and consistent with the `docs/backendtheme/` layout and styling.
 
+# Project Roadmap & Features Specifications (`docs/goal.md` & `docs/features.md`)
+
+- **Primary Source of Truth**: All architecture, features, database schemas, API contracts, priorities (P0, P1, P2), and business logic must strictly follow `docs/goal.md` and `docs/features.md`.
+- **Core Principles**:
+  - Store monetary values in smallest currency integer (cents/paisa); never floats.
+  - Thin controllers, shared business logic in `app/Services/`.
+  - Immutable order snapshots and append-only inventory ledgers.
+  - Concurrency-safe stock with row locks (`lockForUpdate()`).
+  - **Account Types & Spatie RBAC Separation**:
+    - The `users` table uses column `type` (`admin` vs `user`) with `UserTypeMiddleware` (`type:admin`) to manage portal access (staff vs customers).
+    - Spatie Laravel Permission handles granular staff roles (`Super Admin`, `Store Manager`, `Cashier`) and permissions (`products.edit`, `refunds.approve`, etc.) for users where `type = 'admin'`.
+  - Customers use separate Sanctum tokens and are matched by unique phone number across POS and Online.
+- **Progress Tracking**: Keep `docs/goal.md` and `docs/features.md` updated as roadmap items and features are implemented.
+
+# Initial Setup / Greenfield Database Migrations Rule
+
+- **Base Migration Updates Only**: Because this application is in its initial setup phase (pre-production), do NOT generate separate incremental alteration migrations (e.g., `add_column_to...`, `rename_column_in...`).
+- **Direct Updates & Fresh Migration**: Modify the base table migrations directly (e.g., `0001_01_01_000000_create_users_table.php`) and run `php artisan migrate:fresh --seed`.
+- Incremental migrations will only be created once the schema is deployed to production.
+
+
+
 

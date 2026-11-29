@@ -20,7 +20,7 @@ class UserSeeder extends Seeder
                 'email' => 'admin@gmail.com',
                 'phone' => '01700000001',
                 'password' => Hash::make('password'),
-                'role' => 'admin',
+                'type' => 'admin',
                 'email_verified_at' => now(),
             ],
             [
@@ -29,7 +29,7 @@ class UserSeeder extends Seeder
                 'email' => 'user@gmail.com',
                 'phone' => '01700000002',
                 'password' => Hash::make('password'),
-                'role' => 'user',
+                'type' => 'user',
                 'email_verified_at' => now(),
             ],
             [
@@ -38,13 +38,10 @@ class UserSeeder extends Seeder
                 'email' => 'mahfuzul@gmail.com',
                 'phone' => '01700000003',
                 'password' => Hash::make('password'),
-                'role' => 'admin',
+                'type' => 'admin',
                 'email_verified_at' => now(),
             ],
         ];
-
-        // Clean up any remaining agent users if present
-        User::where('role', 'agent')->delete();
 
         foreach ($users as $userData) {
             User::updateOrCreate(

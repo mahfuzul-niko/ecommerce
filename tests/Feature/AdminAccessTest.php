@@ -12,7 +12,7 @@ test('guests are redirected to login when accessing admin dashboard', function (
 });
 
 test('regular users cannot access admin dashboard', function () {
-    $user = User::factory()->create(['role' => 'user']);
+    $user = User::factory()->create(['type' => 'user']);
 
     $response = $this->actingAs($user)->get('/admin/dashboard');
 
@@ -28,7 +28,7 @@ test('admins can access admin dashboard', function () {
         ->assertSee('admin is working ');
 });
 
-test('admin is redirected to admin dashboard after login', function () {
+test('admin is redirected to admin dashboard after login with email', function () {
     $admin = User::factory()->admin()->create([
         'password' => bcrypt('password123'),
     ]);
@@ -39,11 +39,42 @@ test('admin is redirected to admin dashboard after login', function () {
     ]);
 
     $response->assertRedirect('/admin/dashboard');
+    $this->assertAuthenticatedAs($admin);
 });
 
-test('regular user is redirected to home after login', function () {
+test('admin is redirected to admin dashboard after login with username', function () {
+    $admin = User::factory()->admin()->create([
+        'username' => 'superadmin',
+        'password' => bcrypt('password123'),
+    ]);
+
+    $response = $this->post('/login', [
+        'email' => 'superadmin',
+        'password' => 'password123',
+    ]);
+
+    $response->assertRedirect('/admin/dashboard');
+    $this->assertAuthenticatedAs($admin);
+});
+
+test('admin is redirected to admin dashboard after login with phone number', function () {
+    $admin = User::factory()->admin()->create([
+        'phone' => '01711223344',
+        'password' => bcrypt('password123'),
+    ]);
+
+    $response = $this->post('/login', [
+        'email' => '01711223344',
+        'password' => 'password123',
+    ]);
+
+    $response->assertRedirect('/admin/dashboard');
+    $this->assertAuthenticatedAs($admin);
+});
+
+test('regular user is redirected to home after login with email', function () {
     $user = User::factory()->create([
-        'role' => 'user',
+        'type' => 'user',
         'password' => bcrypt('password123'),
     ]);
 
@@ -53,26 +84,28 @@ test('regular user is redirected to home after login', function () {
     ]);
 
     $response->assertRedirect('/home');
-});
-
-test('users can log in using their username', function () {
-    $user = User::factory()->admin()->create([
-        'username' => 'test_admin_user',
-        'password' => bcrypt('secret123'),
-    ]);
-
-    $response = $this->post('/login', [
-        'email' => 'test_admin_user',
-        'password' => 'secret123',
-    ]);
-
-    $response->assertRedirect('/admin/dashboard');
     $this->assertAuthenticatedAs($user);
 });
 
-test('users can log in using their phone number', function () {
+test('regular user is redirected to home after login with username', function () {
     $user = User::factory()->create([
-        'role' => 'user',
+        'type' => 'user',
+        'username' => 'regular_shopper',
+        'password' => bcrypt('password123'),
+    ]);
+
+    $response = $this->post('/login', [
+        'email' => 'regular_shopper',
+        'password' => 'password123',
+    ]);
+
+    $response->assertRedirect('/home');
+    $this->assertAuthenticatedAs($user);
+});
+
+test('regular user is redirected to home after login with phone number', function () {
+    $user = User::factory()->create([
+        'type' => 'user',
         'phone' => '01799998888',
         'password' => bcrypt('secret123'),
     ]);

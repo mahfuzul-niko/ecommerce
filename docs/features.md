@@ -31,7 +31,7 @@ This is the complete feature list the system needs to meet the goals in [goal.md
 
 | # | Feature | Surface | Priority |
 |---|---|---|---|
-| 2.1 | Roles: Super Admin, Store Manager, POS Agent | Admin | P0 |
+| 2.1 | Staff roles via Spatie: Super Admin, Store Manager, Cashier (for staff accounts where `type = 'admin'`) | Admin | P0 |
 | 2.2 | Granular permissions (e.g. `products.edit`, `refunds.approve`, `discount.manual`) | Admin | P0 |
 | 2.3 | Staff CRUD: create, edit, deactivate, assign role | Admin | P0 |
 | 2.4 | Assign staff to one or more branches | Admin | P0 |

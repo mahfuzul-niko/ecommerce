@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'username', 'email', 'phone', 'password', 'role'])]
+#[Fillable(['name', 'username', 'email', 'phone', 'password', 'type'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -22,15 +22,23 @@ class User extends Authenticatable
      */
     public function isAdmin(): bool
     {
-        return $this->role === 'admin';
+        return $this->type === 'admin';
     }
 
     /**
-     * Determine if the user has any of the given roles.
+     * Determine if the user is a customer/regular user.
      */
-    public function hasRole(string ...$roles): bool
+    public function isUser(): bool
     {
-        return in_array($this->role, $roles, true);
+        return $this->type === 'user';
+    }
+
+    /**
+     * Determine if the user has any of the given account types.
+     */
+    public function hasType(string ...$types): bool
+    {
+        return in_array($this->type, $types, true);
     }
 
     /**

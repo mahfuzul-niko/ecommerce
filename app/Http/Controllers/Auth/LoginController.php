@@ -53,11 +53,11 @@ class LoginController extends Controller
     }
 
     /**
-     * Where to redirect users after login based on their role.
+     * Where to redirect users after login based on their account type.
      */
     public function redirectTo(): string
     {
-        return match (Auth::user()?->role) {
+        return match (Auth::user()?->type) {
             'admin' => route('admin.dashboard', absolute: false),
             default => '/home',
         };
