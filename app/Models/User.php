@@ -26,14 +26,6 @@ class User extends Authenticatable
     }
 
     /**
-     * Determine if the user is an agent.
-     */
-    public function isAgent(): bool
-    {
-        return $this->role === 'agent';
-    }
-
-    /**
      * Determine if the user has any of the given roles.
      */
     public function hasRole(string ...$roles): bool

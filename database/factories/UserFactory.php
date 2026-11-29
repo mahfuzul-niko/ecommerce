@@ -47,16 +47,6 @@ class UserFactory extends Factory
     }
 
     /**
-     * Indicate that the user is an agent.
-     */
-    public function agent(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'role' => 'agent',
-        ]);
-    }
-
-    /**
      * Indicate that the model's email address should be unverified.
      */
     public function unverified(): static

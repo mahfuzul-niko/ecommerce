@@ -24,28 +24,10 @@ class UserSeeder extends Seeder
                 'email_verified_at' => now(),
             ],
             [
-                'name' => 'Agent User',
-                'username' => 'agent',
-                'email' => 'agent@gmail.com',
-                'phone' => '01700000002',
-                'password' => Hash::make('password'),
-                'role' => 'agent',
-                'email_verified_at' => now(),
-            ],
-            [
-                'name' => 'Agent Typo User',
-                'username' => 'agent_typo',
-                'email' => 'agent@gamil.com',
-                'phone' => '01700000003',
-                'password' => Hash::make('password'),
-                'role' => 'agent',
-                'email_verified_at' => now(),
-            ],
-            [
                 'name' => 'Regular User',
                 'username' => 'user',
                 'email' => 'user@gmail.com',
-                'phone' => '01700000004',
+                'phone' => '01700000002',
                 'password' => Hash::make('password'),
                 'role' => 'user',
                 'email_verified_at' => now(),
@@ -54,12 +36,15 @@ class UserSeeder extends Seeder
                 'name' => 'Mahfuzul Islam',
                 'username' => 'mahfuzul',
                 'email' => 'mahfuzul@gmail.com',
-                'phone' => '01700000005',
+                'phone' => '01700000003',
                 'password' => Hash::make('password'),
                 'role' => 'admin',
                 'email_verified_at' => now(),
             ],
         ];
+
+        // Clean up any remaining agent users if present
+        User::where('role', 'agent')->delete();
 
         foreach ($users as $userData) {
             User::updateOrCreate(

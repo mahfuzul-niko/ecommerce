@@ -59,7 +59,6 @@ class LoginController extends Controller
     {
         return match (Auth::user()?->role) {
             'admin' => route('admin.dashboard', absolute: false),
-            'agent' => route('admin.agent-test', absolute: false),
             default => '/home',
         };
     }
